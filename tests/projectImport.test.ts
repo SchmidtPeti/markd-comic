@@ -7,6 +7,7 @@ describe("story JSON import", () => {
     expect(project.project.pageSize).toEqual({ width: 1600, height: 2400 });
     expect(project.chapters[0].pages[0].panels).toHaveLength(2);
     expect(project.chapters[0].pages[0].panels[0].frame.width).toBeGreaterThan(0);
+    expect(project.letteringPalettes.map((palette) => palette.id)).toEqual(["neutral", "lucen", "seris", "narrator"]);
   });
 
   it("returns a readable error for an unsupported version", () => {
@@ -15,5 +16,61 @@ describe("story JSON import", () => {
 
   it("rejects pages beyond the milestone limit", () => {
     expect(() => importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ panels: Array.from({ length: 7 }, () => ({})) }] }] })).toThrow("supports up to 6");
+  });
+
+  it("uses the requested split-focus layout", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ layoutId: "layout-4-split-focus", panels: [{}, {}, {}, {}] }] }] });
+    const page = project.chapters[0].pages[0];
+    expect(page.layoutId).toBe("layout-4-split-focus");
+    expect(page.panels[1].frame.width).toBeCloseTo(.41952, 5);
+    expect(page.panels[2].frame.width).toBeCloseTo(.49248, 5);
+  });
+
+  it("imports editable speech, thought, and narration objects", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ panels: [{ textElements: [
+      { id: "speech-1", type: "speech", text: "Hello", speaker: "Lucen", position: { x: .2, y: .1, width: .4, height: .25 }, style: { fontSize: .12, fillColor: "#ffeecc" } },
+      { id: "thought-1", type: "thought", text: "Wait…" },
+      { id: "narration-1", type: "narration", text: "Later." },
+    ] }] }] }] });
+    const elements = project.chapters[0].pages[0].panels[0].textElements;
+    expect(elements.map((element) => element.type)).toEqual(["speech", "thought", "narration"]);
+    expect(elements[0].position.x).toBe(.2);
+    expect(elements[0].style.fontSize).toBe(.12);
+    expect(elements[0].style.fillColor).toBe("#ffeecc");
+    expect(elements[0].presentationPreset).toBe("editorial-speech");
+    expect(elements[1].presentationPreset).toBe("minimal-thought");
+    expect(elements[1].leader?.enabled).toBe(true);
+    expect(elements[1].style.borderWidth).toBe(0);
+    expect(elements[1].style.fillOpacity).toBe(.62);
+    expect(elements[2].presentationPreset).toBe("editorial-narration");
+    expect(elements[2].style.lineHeight).toBe(1.2);
+  });
+
+  it("converts legacy card-relative tails into stable panel coordinates", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ panels: [{ textElements: [{ type: "speech", text: "Legacy", position: { x: .1, y: .2, width: .4, height: .25 }, tail: { enabled: true, targetX: 1.25, targetY: 1.4 } }] }] }] }] });
+    const element = project.chapters[0].pages[0].panels[0].textElements[0];
+    expect(element.leader).toMatchObject({ enabled: true, targetX: .6, targetY: .55, attach: "auto", endRatio: .55 });
+    expect(element.tail).toBeUndefined();
+  });
+
+  it("imports editable speaker-line thickness and reach", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ panels: [{ textElements: [{ type: "speech", text: "Adjustable", leader: { enabled: true, targetX: .8, targetY: .4, endRatio: .84, lineWidth: .006 } }] }] }] }] });
+    expect(project.chapters[0].pages[0].panels[0].textElements[0].leader).toMatchObject({ endRatio: .84, lineWidth: .006 });
+  });
+
+  it("imports curated page themes and falls back safely", () => {
+    const themed = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ themeId: "midnight", panels: [{}] }, { themeId: "unknown", panels: [{}] }] }] });
+    expect(themed.chapters[0].pages.map((page) => page.themeId)).toEqual(["midnight", "paper"]);
+  });
+
+  it("loads panel image sources directly from JSON", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ panels: [
+      { id: "panel-a", image: { source: "/images/panel-a.png", scale: 1.25, offsetX: .1 } },
+      { id: "panel-b", image: "data:image/png;base64,example" },
+    ] }] }] });
+    expect(project.assets).toHaveLength(2);
+    expect(project.assets[0].source).toBe("/images/panel-a.png");
+    expect(project.chapters[0].pages[0].panels[0].image).toMatchObject({ assetId: "panel-a-image", scale: 1.25, offsetX: .1 });
+    expect(project.assets[1].source).toBe("data:image/png;base64,example");
   });
 });
