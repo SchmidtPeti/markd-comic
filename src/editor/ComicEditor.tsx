@@ -6,7 +6,7 @@ import { clampOffset, getCropGeometry } from "@/src/editor/cropMath";
 import { editorialBackdropOrigin, leaderGeometry, letteringLayout, letteringWarnings, nudgeTextPosition, presentationForType, thoughtMarkerGeometry } from "@/src/editor/letteringModel";
 import { autoFitProjectText, autoFitTextElement } from "@/src/editor/textLayout";
 import { clampPageZoom, PAGE_ZOOM_STEP } from "@/src/editor/zoomMath";
-import { exportPagePng } from "@/src/export/renderPage";
+import { exportPagePng, renderPagePngBlob } from "@/src/export/renderPage";
 import { assignLayout, layoutPresets, presetForCount } from "@/src/layouts/layoutPresets";
 import { loadAssetBlobs, loadProject, saveAssetBlob, saveProject } from "@/src/persistence/database";
 import { createCharacterPalette, mergeLetteringPalettes, paletteForSpeaker, resolveLetteringColors } from "@/src/project/letteringPalettes";
@@ -16,6 +16,7 @@ import { sampleStory } from "@/src/project/sampleProject";
 import type { ComicPage, ComicPanel, ComicProject, LetteringPalette, TextElement, TextElementStyle, TextElementType } from "@/src/project/types";
 
 type SaveState = "loading" | "saved" | "saving" | "error";
+type PublishState = "idle" | "publishing" | "published" | "error";
 const makeId = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 const sourceUrls = (project: ComicProject) => Object.fromEntries(project.assets.filter((asset) => asset.source).map((asset) => [asset.id, asset.source!])) as Record<string, string>;
 
@@ -77,6 +78,7 @@ export function ComicEditor() {
   const [isDragging, setIsDragging] = useState<string | null>(null);
   const [isPreview, setIsPreview] = useState(false);
   const [pageZoom, setPageZoom] = useState(1);
+  const [publishState, setPublishState] = useState<PublishState>("idle");
   const pointerRef = useRef<{ id: number; x: number; y: number; panelId: string; width: number; height: number } | null>(null);
   const textPointerRef = useRef<{ id: number; panelId: string; textId: string; mode: "move" | "resize" | "leader"; startX: number; startY: number; width: number; height: number; origin: TextElement["position"]; originLeader: { targetX: number; targetY: number } } | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
@@ -250,6 +252,45 @@ export function ComicEditor() {
     if (!selectedPage) return;
     const layout = layoutPresets.find((candidate) => candidate.id === layoutId) ?? presetForCount(selectedPage.panels.length);
     updatePage(selectedPage.id, (page) => ({ ...page, layoutId: layout.id, panels: assignLayout(page.panels, layout) }));
+  }
+
+  async function publishComic() {
+    if (publishState === "publishing") return;
+    const incompletePages = pages.filter((page) => page.panels.some((panel) => !panel.image));
+    if (incompletePages.length) {
+      setPublishState("error");
+      setMessage(`Publish stopped: add images to every panel on ${incompletePages.map((page) => page.title).join(", ")}.`);
+      return;
+    }
+
+    setPublishState("publishing");
+    setMessage(`Preparing ${pages.length} page${pages.length === 1 ? "" : "s"} for publication…`);
+    try {
+      const form = new FormData();
+      const manifestPages: Array<{ id: string; title: string; file: string }> = [];
+      for (const [index, page] of pages.entries()) {
+        const file = `page-${String(index + 1).padStart(3, "0")}.png`;
+        const blob = await renderPagePngBlob(project, page, assetUrls);
+        form.append("pages", blob, file);
+        manifestPages.push({ id: page.id, title: page.title, file: `pages/${file}` });
+        setMessage(`Rendered page ${index + 1} of ${pages.length}…`);
+      }
+      form.append("manifest", JSON.stringify({
+        title: project.project.title,
+        publishedAt: new Date().toISOString(),
+        pageSize: project.project.pageSize,
+        pages: manifestPages,
+      }));
+      const response = await fetch("http://127.0.0.1:4319/publish", { method: "POST", body: form });
+      const result = await response.json() as { message?: string; url?: string; error?: string };
+      if (!response.ok) throw new Error(result.error || "Publishing failed.");
+      setPublishState("published");
+      setMessage(result.url ? `Published successfully — ${result.url}` : result.message || "Published successfully.");
+    } catch (error) {
+      setPublishState("error");
+      const detail = error instanceof Error ? error.message : "Publishing failed.";
+      setMessage(detail.includes("fetch") ? "The local publisher is not running. Start the editor with npm run dev:publish." : detail);
+    }
   }
 
   function beginPan(event: React.PointerEvent<HTMLElement>, panel: ComicPanel) {
@@ -440,6 +481,7 @@ export function ComicEditor() {
           <span className={`save-state ${saveState}`}>{saveState === "saving" ? "Saving…" : saveState === "error" ? "Save issue" : "Saved locally"}</span>
           <button className="button ghost" onClick={() => importInputRef.current?.click()}>Import JSON</button>
           <button className="button primary" onClick={() => selectedPage && exportPagePng(project, selectedPage, assetUrls).then(() => setMessage("PNG exported")).catch((error: unknown) => setMessage(error instanceof Error ? error.message : "Export failed"))}>Export PNG</button>
+          <button className={`button publish ${publishState}`} disabled={publishState === "publishing" || saveState === "loading"} onClick={() => void publishComic()}>{publishState === "publishing" ? "Publishing…" : publishState === "published" ? "Published ✓" : "Publish"}</button>
           <input ref={importInputRef} hidden type="file" accept="application/json,.json" onChange={(event) => { const file = event.target.files?.[0]; if (file) void importFile(file); event.currentTarget.value = ""; }} />
         </div>
       </header>

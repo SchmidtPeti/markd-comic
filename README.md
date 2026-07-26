@@ -80,6 +80,18 @@ The original image is never modified. Project JSON and image blobs are stored se
 
 Choose **Export PNG** to render the current page at the page dimensions stored in the project. Images and text objects are included; editor controls and panel placeholder text are excluded.
 
+## Publish the comic
+
+The local **Publish** button renders every complete page, updates the static reader in `published/`, commits only that folder, and pushes it to the `github` remote. GitHub Actions then deploys the folder to GitHub Pages.
+
+One-time setup:
+
+1. Create an empty GitHub repository and add it as a second remote named `github`.
+2. In the repository's Pages settings, select **GitHub Actions** as the source.
+3. Start the editor with `npm run dev:publish` instead of `npm run dev`.
+
+Publishing stops before changing the repository if any panel is missing an image or the `github` remote is not configured. Existing unrelated working files are never included in the publish commit.
+
 ## Validation
 
 - `npm run typecheck`

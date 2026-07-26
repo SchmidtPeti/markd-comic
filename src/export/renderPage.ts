@@ -138,7 +138,7 @@ function drawTextElement(context: CanvasRenderingContext2D, element: TextElement
   context.restore();
 }
 
-export async function exportPagePng(project: ComicProject, page: ComicPage, assetUrls: Record<string, string>): Promise<void> {
+export async function renderPagePngBlob(project: ComicProject, page: ComicPage, assetUrls: Record<string, string>): Promise<Blob> {
   await document.fonts?.load(`560 32px ${LETTERING_FONT_FAMILY}`);
   const canvas = document.createElement("canvas");
   canvas.width = project.project.pageSize.width;
@@ -178,6 +178,11 @@ export async function exportPagePng(project: ComicProject, page: ComicPage, asse
   }
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("The PNG could not be created.");
+  return blob;
+}
+
+export async function exportPagePng(project: ComicProject, page: ComicPage, assetUrls: Record<string, string>): Promise<void> {
+  const blob = await renderPagePngBlob(project, page, assetUrls);
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
