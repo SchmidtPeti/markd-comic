@@ -1,6 +1,25 @@
 {
-  "title": "Markd",
-  "publishedAt": null,
-  "pageSize": null,
-  "pages": []
+  "title": "Markd — The Dead Mark",
+  "publishedAt": "2026-07-26T19:38:18.376Z",
+  "pageSize": {
+    "width": 1600,
+    "height": 2400
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "title": "The Escort",
+      "file": "pages/page-001.png"
+    },
+    {
+      "id": "page-2",
+      "title": "First Impressions",
+      "file": "pages/page-002.png"
+    },
+    {
+      "id": "page-3",
+      "title": "The Drawing",
+      "file": "pages/page-003.png"
+    }
+  ]
 }
