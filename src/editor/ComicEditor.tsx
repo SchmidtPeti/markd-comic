@@ -79,11 +79,14 @@ export function ComicEditor() {
   const [isPreview, setIsPreview] = useState(false);
   const [pageZoom, setPageZoom] = useState(1);
   const [publishState, setPublishState] = useState<PublishState>("idle");
+  const [publishNotice, setPublishNotice] = useState("");
+  const [publishedUrl, setPublishedUrl] = useState<string | null>(null);
   const pointerRef = useRef<{ id: number; x: number; y: number; panelId: string; width: number; height: number } | null>(null);
   const textPointerRef = useRef<{ id: number; panelId: string; textId: string; mode: "move" | "resize" | "leader"; startX: number; startY: number; width: number; height: number; origin: TextElement["position"]; originLeader: { targetX: number; targetY: number } } | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
 
   const pages = useMemo(() => project.chapters.flatMap((chapter) => chapter.pages), [project]);
+  const storyPages = useMemo(() => pages.filter((page) => page.kind !== "cover"), [pages]);
   const selectedPage = pages.find((page) => page.id === selectedPageId) ?? pages[0];
   const selectedPanel = selectedPage?.panels.find((panel) => panel.id === selectedPanelId) ?? null;
   const selectedPageTheme = resolvePageTheme(selectedPage?.themeId);
@@ -147,6 +150,17 @@ export function ComicEditor() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  useEffect(() => {
+    const label = document.querySelector<HTMLElement>(".canvas-toolbar .eyebrow");
+    if (!label || !selectedPage) return;
+    if (selectedPage.kind === "cover") {
+      label.textContent = "COVER";
+      return;
+    }
+    const storyIndex = storyPages.findIndex((page) => page.id === selectedPage.id);
+    label.textContent = `PAGE ${Math.max(1, storyIndex + 1)} / ${storyPages.length}`;
+  }, [selectedPage, storyPages]);
 
   function updatePage(pageId: string, updater: (page: ComicPage) => ComicPage) {
     setProject((current) => ({ ...current, chapters: current.chapters.map((chapter) => ({ ...chapter, pages: chapter.pages.map((page) => page.id === pageId ? updater(page) : page) })) }));
@@ -259,20 +273,26 @@ export function ComicEditor() {
     const incompletePages = pages.filter((page) => page.panels.some((panel) => !panel.image));
     if (incompletePages.length) {
       setPublishState("error");
-      setMessage(`Publish stopped: add images to every panel on ${incompletePages.map((page) => page.title).join(", ")}.`);
+      const notice = `Publish stopped: add images to every panel on ${incompletePages.map((page) => page.title).join(", ")}.`;
+      setPublishNotice(notice);
+      setMessage(notice);
       return;
     }
 
     setPublishState("publishing");
-    setMessage(`Preparing ${pages.length} page${pages.length === 1 ? "" : "s"} for publication…`);
+    setPublishedUrl(null);
+    const preparing = `Preparing ${pages.length} page${pages.length === 1 ? "" : "s"} for publication…`;
+    setPublishNotice(preparing);
+    setMessage(preparing);
     try {
       const form = new FormData();
-      const manifestPages: Array<{ id: string; title: string; file: string }> = [];
+      const manifestPages: Array<{ id: string; title: string; kind: "cover" | "story"; file: string }> = [];
       for (const [index, page] of pages.entries()) {
         const file = `page-${String(index + 1).padStart(3, "0")}.png`;
         const blob = await renderPagePngBlob(project, page, assetUrls);
         form.append("pages", blob, file);
-        manifestPages.push({ id: page.id, title: page.title, file: `pages/${file}` });
+        manifestPages.push({ id: page.id, title: page.title, kind: page.kind === "cover" ? "cover" : "story", file: `pages/${file}` });
+        setPublishNotice(`Rendered page ${index + 1} of ${pages.length}…`);
         setMessage(`Rendered page ${index + 1} of ${pages.length}…`);
       }
       form.append("manifest", JSON.stringify({
@@ -282,14 +302,20 @@ export function ComicEditor() {
         pages: manifestPages,
       }));
       const response = await fetch("http://127.0.0.1:4319/publish", { method: "POST", body: form });
-      const result = await response.json() as { message?: string; url?: string; error?: string };
+      setPublishNotice("Uploading to GitHub and waiting for the viewer…");
+      const result = await response.json() as { message?: string; url?: string; error?: string; deployed?: boolean };
       if (!response.ok) throw new Error(result.error || "Publishing failed.");
       setPublishState("published");
-      setMessage(result.url ? `Published successfully — ${result.url}` : result.message || "Published successfully.");
+      setPublishedUrl(result.url ?? null);
+      const success = result.deployed ? "Published — the viewer is ready." : result.message || "Uploaded successfully.";
+      setPublishNotice(success);
+      setMessage(success);
     } catch (error) {
       setPublishState("error");
       const detail = error instanceof Error ? error.message : "Publishing failed.";
-      setMessage(detail.includes("fetch") ? "The local publisher is not running. Start the editor with npm run dev:publish." : detail);
+      const failure = detail.includes("fetch") ? "The local publisher is not running. Start Markd with the BAT file." : detail;
+      setPublishNotice(failure);
+      setMessage(failure);
     }
   }
 
@@ -306,13 +332,13 @@ export function ComicEditor() {
     if (!asset || !Number.isFinite(asset.width) || !Number.isFinite(asset.height) || asset.width <= 0 || asset.height <= 0) return null;
     const panelWidth = panel.frame.width * project.project.pageSize.width;
     const panelHeight = panel.frame.height * project.project.pageSize.height;
-    return getCropGeometry(asset.width, asset.height, panelWidth, panelHeight, scale);
+    return getCropGeometry(asset.width, asset.height, panelWidth, panelHeight, scale, panel.image?.fitMode ?? "cover");
   }
 
   function imageStyle(panel: ComicPanel): CSSProperties {
     if (!panel.image) return {};
     const geometry = cropGeometry(panel);
-    if (!geometry) return { left: "50%", top: "50%", width: "100%", height: "100%", objectFit: "cover", transform: `translate(-50%, -50%) scale(${panel.image.scale})` };
+    if (!geometry) return { left: "50%", top: "50%", width: "100%", height: "100%", objectFit: panel.image.fitMode, filter: panel.imageTreatment === "memory" ? "sepia(.28) saturate(.62) brightness(1.08) contrast(.92)" : undefined, transform: `translate(-50%, -50%) scale(${panel.image.scale})` };
     const offsetX = clampOffset(panel.image.offsetX, geometry.maxOffsetX);
     const offsetY = clampOffset(panel.image.offsetY, geometry.maxOffsetY);
     return {
@@ -320,6 +346,7 @@ export function ComicEditor() {
       top: `calc(50% + ${offsetY * 100}%)`,
       width: `${geometry.widthRatio * 100}%`,
       height: `${geometry.heightRatio * 100}%`,
+      filter: panel.imageTreatment === "memory" ? "sepia(.28) saturate(.62) brightness(1.08) contrast(.92)" : undefined,
       transform: `translate(-50%, -50%) scale(${panel.image.scale})`,
     };
   }
@@ -481,16 +508,17 @@ export function ComicEditor() {
           <span className={`save-state ${saveState}`}>{saveState === "saving" ? "Saving…" : saveState === "error" ? "Save issue" : "Saved locally"}</span>
           <button className="button ghost" onClick={() => importInputRef.current?.click()}>Import JSON</button>
           <button className="button primary" onClick={() => selectedPage && exportPagePng(project, selectedPage, assetUrls).then(() => setMessage("PNG exported")).catch((error: unknown) => setMessage(error instanceof Error ? error.message : "Export failed"))}>Export PNG</button>
-          <button className={`button publish ${publishState}`} disabled={publishState === "publishing" || saveState === "loading"} onClick={() => void publishComic()}>{publishState === "publishing" ? "Publishing…" : publishState === "published" ? "Published ✓" : "Publish"}</button>
+          <button className={`button publish ${publishState}`} disabled={publishState === "publishing" || saveState === "loading"} onClick={() => void publishComic()}>{publishState === "publishing" ? "Publishing…" : publishState === "published" ? "Published ✓" : publishState === "error" ? "Publish failed" : "Publish"}</button>
           <input ref={importInputRef} hidden type="file" accept="application/json,.json" onChange={(event) => { const file = event.target.files?.[0]; if (file) void importFile(file); event.currentTarget.value = ""; }} />
         </div>
       </header>
+      {publishState !== "idle" && <div className={`publish-notice ${publishState}`} role="status" aria-live="polite"><span>{publishState === "publishing" ? "●" : publishState === "published" ? "✓" : "!"}</span><div><strong>{publishState === "publishing" ? "Publishing comic" : publishState === "published" ? "Publication complete" : "Publication failed"}</strong><p>{publishNotice}</p>{publishedUrl && <a href={publishedUrl} target="_blank" rel="noreferrer">Open published comic ↗</a>}</div>{publishState !== "publishing" && <button type="button" aria-label="Dismiss publish message" onClick={() => setPublishState("idle")}>×</button>}</div>}
 
       <aside className="sidebar left-sidebar">
         <div className="sidebar-heading"><span>STORY</span><a href="/sample-story.json" download>Sample JSON</a></div>
         <div className="story-tree">
-          {project.chapters.map((chapter) => <section key={chapter.id} className="chapter"><h2>{chapter.title}</h2>{chapter.pages.map((page, pageIndex) => <div key={page.id} className="page-group">
-            <button className={`page-link ${page.id === selectedPage?.id ? "active" : ""}`} onClick={() => { setSelectedPageId(page.id); setSelectedPanelId(null); setSelectedTextElementId(null); }}><span>{String(pageIndex + 1).padStart(2, "0")}</span><div><strong>{page.title}</strong><small>{page.panels.length} panels</small></div></button>
+          {project.chapters.map((chapter) => <section key={chapter.id} className="chapter"><h2>{chapter.title}</h2>{chapter.pages.map((page) => <div key={page.id} className="page-group">
+            <button className={`page-link ${page.id === selectedPage?.id ? "active" : ""}`} onClick={() => { setSelectedPageId(page.id); setSelectedPanelId(null); setSelectedTextElementId(null); }}><span>{page.kind === "cover" ? "CV" : String(storyPages.findIndex((storyPage) => storyPage.id === page.id) + 1).padStart(2, "0")}</span><div><strong>{page.title}</strong><small>{page.kind === "cover" ? "Comic cover" : `${page.panels.length} panels`}</small></div></button>
             {page.id === selectedPage?.id && <div className="panel-list">{page.panels.map((panel) => <button key={panel.id} className={panel.id === selectedPanelId ? "selected" : ""} onClick={() => { setSelectedPanelId(panel.id); setSelectedTextElementId(null); }}><span>Panel {panel.order}</span><i className={panel.image ? "complete" : "empty"}>{panel.image ? "Ready" : "No image"}</i></button>)}</div>}
           </div>)}</section>)}
         </div>

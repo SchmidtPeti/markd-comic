@@ -195,9 +195,20 @@ export function importStoryJson(raw: unknown): ComicProject {
           const panelId = text(panelValue.id, `page-${pageIndex + 1}-panel-${panelIndex + 1}`);
           const textElements = Array.isArray(panelValue.textElements) ? panelValue.textElements.filter(isObject).map(parseTextElement) : [];
           const image = parseImageTransform(panelValue.image, panelId, assets);
-          return { id: panelId, order: typeof panelValue.order === "number" ? panelValue.order : panelIndex + 1, description: text(panelValue.description, "Empty panel"), shotType: typeof panelValue.shotType === "string" ? panelValue.shotType : undefined, image, textElements };
+          return {
+            id: panelId,
+            order: typeof panelValue.order === "number" ? panelValue.order : panelIndex + 1,
+            description: text(panelValue.description, "Empty panel"),
+            shotType: typeof panelValue.shotType === "string" ? panelValue.shotType : undefined,
+            image,
+            textElements,
+            borderColor: typeof panelValue.borderColor === "string" ? panelValue.borderColor : undefined,
+            borderWidth: typeof panelValue.borderWidth === "number" ? number(panelValue.borderWidth, .004, .001, .02) : undefined,
+            imageTreatment: panelValue.imageTreatment === "memory" ? "memory" as const : undefined,
+          };
         });
-        return { id: text(pageValue.id, `page-${pageIndex + 1}`), title: text(pageValue.title, `Page ${pageIndex + 1}`), layoutId: layout.id, themeId: pageThemeIds.includes(pageValue.themeId as PageThemeId) ? pageValue.themeId as PageThemeId : "paper", panels: assignLayout(panels, layout) };
+        const kind = pageValue.kind === "cover" || pageValue.type === "cover" || pageValue.isCover === true ? "cover" as const : "story" as const;
+        return { id: text(pageValue.id, `page-${pageIndex + 1}`), title: text(pageValue.title, kind === "cover" ? "Cover" : `Page ${pageIndex + 1}`), kind, layoutId: layout.id, themeId: pageThemeIds.includes(pageValue.themeId as PageThemeId) ? pageValue.themeId as PageThemeId : "paper", panels: assignLayout(panels, layout) };
       }),
     };
   });

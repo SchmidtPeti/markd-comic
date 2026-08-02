@@ -1,0 +1,695 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "id": "markd",
+    "title": "Markd — The Dead Mark",
+    "author": "",
+    "readingDirection": "ltr",
+    "defaultPageSize": {
+      "width": 1600,
+      "height": 2400
+    }
+  },
+  "letteringPalettes": [
+    { "id": "neutral", "name": "Neutral", "fillColor": "#11161a", "fillOpacity": 0.62, "textColor": "#f8f6f0", "accentColor": "#d2a34b" },
+    { "id": "lucen", "name": "Lucen", "fillColor": "#181318", "fillOpacity": 0.64, "textColor": "#f4ece3", "accentColor": "#944953" },
+    { "id": "seris", "name": "Seris", "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "accentColor": "#b86d3f" },
+    { "id": "narrator", "name": "Narrator", "fillColor": "#171815", "fillOpacity": 0.58, "textColor": "#f4ead8", "accentColor": "#d2a34b" },
+    { "id": "soldier", "name": "Soldier", "fillColor": "#111713", "fillOpacity": 0.62, "textColor": "#edf0e8", "accentColor": "#71836b" }
+  ],
+  "assets": [
+    { "id": "chapter-1-cover-image", "name": "Chapter One — The Dead Marked cover", "mimeType": "image/png", "width": 1024, "height": 1536, "source": "/projects/markd-cover-images/chapter-1-cover.png" },
+    { "id": "page-1-image-1", "name": "Page 1 — Convoy", "mimeType": "image/png", "width": 1774, "height": 887, "source": "/projects/markd-page-1-images/panel-1.png" },
+    { "id": "page-1-image-2", "name": "Page 1 — Lucen", "mimeType": "image/png", "width": 1254, "height": 1254, "source": "/projects/markd-page-1-images/panel-2.png" },
+    { "id": "page-1-image-3", "name": "Page 1 — Seris", "mimeType": "image/png", "width": 1254, "height": 1254, "source": "/projects/markd-page-1-images/panel-3.png" },
+    { "id": "page-1-image-4", "name": "Page 1 — Lucen reaction", "mimeType": "image/png", "width": 2172, "height": 724, "source": "/projects/markd-page-1-images/panel-4.png" },
+    { "id": "page-2-image-1", "name": "Page 2 — Soldier laughs", "mimeType": "image/png", "width": 1942, "height": 809, "source": "/projects/markd-page-2-images/panel-1.png" },
+    { "id": "page-2-image-2", "name": "Page 2 — Seris observes", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-2.png" },
+    { "id": "page-2-image-3", "name": "Page 2 — Lucen turns", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-3.png" },
+    { "id": "page-2-image-4", "name": "Page 2 — Seris identifies the captain", "mimeType": "image/png", "width": 1111, "height": 1024, "source": "/projects/markd-page-2-images/panel-4.png" },
+    { "id": "page-2-image-5", "name": "Page 2 — Soldier touches his Mark", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-5.png" },
+    { "id": "page-2-image-6", "name": "Page 2 — Silence her", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-6.png" },
+    { "id": "page-3-image-1", "name": "Page 3 — Lucen beside the cart", "mimeType": "image/png", "width": 1942, "height": 809, "source": "/projects/markd-page-3-images/panel-1.png" },
+    { "id": "page-3-image-2", "name": "Page 3 — Seris: They dilute it", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-3-images/panel-2.png" },
+    { "id": "page-3-image-3", "name": "Page 3 — Lucen's burned mark", "mimeType": "image/png", "width": 1254, "height": 1254, "source": "/projects/markd-page-3-images/panel-3.png" },
+    { "id": "page-3-image-4", "name": "Page 3 — Lucen: Burned out", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-3-images/panel-4.png" },
+    { "id": "page-3-image-5", "name": "Page 3 — Seris reveals the drawing", "mimeType": "image/png", "width": 1448, "height": 1086, "source": "/projects/markd-page-3-images/panel-5.png" },
+    { "id": "page-4-image-1", "name": "Page 4 — Dead deer roadblock", "mimeType": "image/png", "width": 2022, "height": 778, "source": "/projects/markd-page-4-images/panel-1.png" },
+    { "id": "page-4-image-2", "name": "Page 4 — Captain halts the convoy", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-4-images/panel-2.png" },
+    { "id": "page-4-image-3", "name": "Page 4 — Lucen notices the synchronization", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-4-images/panel-3.png" },
+    { "id": "page-4-image-4", "name": "Page 4 — Marked hunter revealed", "mimeType": "image/png", "width": 1774, "height": 887, "source": "/projects/markd-page-4-images/panel-4.png" },
+    { "id": "page-4-image-5", "name": "Page 4 — Marked hunter launches", "mimeType": "image/png", "width": 2022, "height": 778, "source": "/projects/markd-page-4-images/panel-5.png" },
+    { "id": "page-5-image-1", "name": "Page 5 — Hunter crashes into the soldiers", "mimeType": "image/png", "width": 1817, "height": 866, "source": "/projects/markd-page-5-images/panel-1.png" },
+    { "id": "page-5-image-2", "name": "Page 5 — Captain orders formation", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-5-images/panel-2.png" },
+    { "id": "page-5-image-3", "name": "Page 5 — Full formation", "mimeType": "image/png", "width": 1942, "height": 809, "source": "/projects/markd-page-5-images/panel-3.png" },
+    { "id": "page-5-image-4", "name": "Page 5 — Lucen hesitates", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-5-images/panel-4.png" },
+    { "id": "page-5-image-5", "name": "Page 5 — Seris notices", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-5-images/panel-5.png" },
+    { "id": "page-6-image-1", "name": "Page 6 — Lucen attacks the Hunter", "mimeType": "image/png", "width": 1774, "height": 887, "source": "/projects/markd-page-6-images/panel-1.png" },
+    { "id": "page-6-image-2", "name": "Page 6 — Hunter disarms Lucen", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-6-images/panel-2.png" },
+    { "id": "page-6-image-3", "name": "Page 6 — Lucen ducks unarmed", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-6-images/panel-3.png" },
+    { "id": "page-6-image-4", "name": "Page 6 — Old instinct memory", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-6-images/panel-4.png" },
+    { "id": "page-6-image-5", "name": "Page 6 — Lucen falls beneath Seris's window", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-6-images/panel-5.png" },
+    { "id": "page-7-image-1", "name": "Page 7 — Hunter turns toward the cart", "mimeType": "image/png", "width": 1672, "height": 941, "source": "/projects/markd-page-7-images/panel-1.png" },
+    { "id": "page-7-image-2", "name": "Page 7 — Seris restraint activation", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-7-images/panel-2.png" },
+    { "id": "page-7-image-3", "name": "Page 7 — Seris makes her offer", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-7-images/panel-3.png" },
+    { "id": "page-7-image-4", "name": "Page 7 — Lucen refuses", "mimeType": "image/png", "width": 2170, "height": 725, "source": "/projects/markd-page-7-images/panel-4.png" },
+    { "id": "page-7-image-5", "name": "Page 7 — Hunter advances", "mimeType": "image/png", "width": 1672, "height": 941, "source": "/projects/markd-page-7-images/panel-5.png" }
+  ],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Chapter One — The Dead Mark",
+      "pages": [
+        {
+          "id": "chapter-1-cover",
+          "title": "Cover",
+          "kind": "cover",
+          "layoutId": "layout-cover",
+          "themeId": "midnight",
+          "panels": [
+            {
+              "id": "chapter-1-cover-panel",
+              "order": 1,
+              "shotType": "full-bleed cover",
+              "description": "Chapter One cover for Markd: The Dead Marked.",
+              "image": { "assetId": "chapter-1-cover-image", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            }
+          ]
+        },
+        {
+          "id": "page-1",
+          "title": "The Escort",
+          "layoutId": "layout-4-split-focus",
+          "themeId": "charcoal",
+          "panels": [
+            {
+              "id": "page-1-panel-1",
+              "order": 1,
+              "shotType": "wide",
+              "description": "A prison convoy moves through a rain-soaked mountain road. Lucen rides near the front while Seris sits inside the barred cart among marked soldiers.",
+              "image": {
+                "assetId": "page-1-image-1",
+                "scale": 1,
+                "offsetX": 0,
+                "offsetY": 0,
+                "fitMode": "cover"
+              },
+              "textElements": [
+                {
+                  "id": "page-1-narration-1",
+                  "type": "narration",
+                  "presentationPreset": "editorial-narration",
+                  "tone": "warm",
+                  "paletteId": "narrator",
+                  "text": "Northern Road.\nThree days from the capital.",
+                  "position": { "x": 0.045, "y": 0.045, "width": 0.46, "height": 0.17 },
+                  "style": {
+                    "fillColor": "#171815",
+                    "fillOpacity": 0.58,
+                    "textColor": "#f4ead8",
+                    "borderColor": "#d2a34b",
+                    "borderWidth": 0,
+                    "fontSize": 0.044,
+                    "fontWeight": 500,
+                    "textAlign": "left",
+                    "opacity": 1,
+                    "lineHeight": 1.16,
+                    "letterSpacing": 0.01,
+                    "paddingX": 0.7,
+                    "paddingY": 0.4
+                  },
+                  "leader": { "enabled": false, "targetX": 0.5, "targetY": 0.5, "attach": "auto", "endRatio": 0.55 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-1-panel-2",
+              "order": 2,
+              "shotType": "medium",
+              "description": "Lucen rides with controlled noble bearing despite his worn cloak and poor horse; the edge of a pale burn scar shows beneath his collar.",
+              "image": {
+                "assetId": "page-1-image-2",
+                "scale": 1,
+                "offsetX": 0,
+                "offsetY": 0,
+                "fitMode": "cover"
+              },
+              "textElements": []
+            },
+            {
+              "id": "page-1-panel-3",
+              "order": 3,
+              "shotType": "medium",
+              "description": "Inside the barred cart, copper restraints circle Seris’s throat and wrists while dense black Marks climb her neck; she studies Lucen.",
+              "image": {
+                "assetId": "page-1-image-3",
+                "scale": 1,
+                "offsetX": 0,
+                "offsetY": 0,
+                "fitMode": "cover"
+              },
+              "textElements": [
+                {
+                  "id": "seris-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris",
+                  "text": "Your horse\ndislikes you.",
+                  "position": { "x": 0.045, "y": 0.055, "width": 0.44, "height": 0.24 },
+                  "style": {
+                    "fillColor": "#11161a",
+                    "fillOpacity": 0.64,
+                    "textColor": "#f2d7a1",
+                    "borderColor": "#b86d3f",
+                    "borderWidth": 0,
+                    "fontSize": 0.052,
+                    "fontWeight": 500,
+                    "textAlign": "left",
+                    "opacity": 1,
+                    "lineHeight": 1.16,
+                    "letterSpacing": 0.004,
+                    "paddingX": 0.62,
+                    "paddingY": 0.44
+                  },
+                  "leader": { "enabled": true, "targetX": 0.58, "targetY": 0.265, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-1-panel-4",
+              "order": 4,
+              "shotType": "wide",
+              "description": "Lucen rides on without looking back, answering Seris with dry restraint.",
+              "image": {
+                "assetId": "page-1-image-4",
+                "scale": 1,
+                "offsetX": 0,
+                "offsetY": 0,
+                "fitMode": "cover"
+              },
+              "textElements": [
+                {
+                  "id": "lucen-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "lucen",
+                  "speaker": "Lucen",
+                  "text": "It has good judgment.",
+                  "position": { "x": 0.055, "y": 0.12, "width": 0.34, "height": 0.26 },
+                  "style": {
+                    "fillColor": "#11161a",
+                    "fillOpacity": 0.64,
+                    "textColor": "#f4ece3",
+                    "borderColor": "#944953",
+                    "borderWidth": 0,
+                    "fontSize": 0.08,
+                    "fontWeight": 520,
+                    "textAlign": "left",
+                    "opacity": 1,
+                    "lineHeight": 1.16,
+                    "letterSpacing": 0.002,
+                    "paddingX": 0.62,
+                    "paddingY": 0.42
+                  },
+                  "leader": { "enabled": true, "targetX": 0.49, "targetY": 0.3, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "page-2",
+          "title": "First Impressions",
+          "layoutId": "layout-6-tiered-dialogue",
+          "themeId": "charcoal",
+          "panels": [
+            {
+              "id": "page-2-panel-1",
+              "order": 1,
+              "shotType": "wide",
+              "description": "A marked soldier beside the prison cart laughs with another soldier while Seris watches through the bars; his jaw Mark echoes the captain’s pattern.",
+              "image": { "assetId": "page-2-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-2-panel-2",
+              "order": 2,
+              "shotType": "medium",
+              "description": "Seris studies the soldier outside the cart and recognizes that he has begun copying the captain’s posture.",
+              "image": { "assetId": "page-2-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-2-seris-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris",
+                  "text": "That one has started\nstanding like him.",
+                  "position": { "x": 0.035, "y": 0.035, "width": 0.52, "height": 0.18 },
+                  "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.045, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.004, "paddingX": 0.62, "paddingY": 0.44 },
+                  "leader": { "enabled": true, "targetX": 0.34, "targetY": 0.255, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-2-panel-3",
+              "order": 3,
+              "shotType": "medium close-up",
+              "description": "Lucen turns back toward the cart, giving Seris his attention for the first time.",
+              "image": { "assetId": "page-2-image-3", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-2-lucen-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "lucen",
+                  "speaker": "Lucen",
+                  "text": "Like whom?",
+                  "position": { "x": 0.04, "y": 0.045, "width": 0.36, "height": 0.14 },
+                  "style": { "fillColor": "#181318", "fillOpacity": 0.64, "textColor": "#f4ece3", "borderColor": "#944953", "borderWidth": 0, "fontSize": 0.048, "fontWeight": 520, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.62, "paddingY": 0.42 },
+                  "leader": { "enabled": true, "targetX": 0.64, "targetY": 0.245, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-2-panel-4",
+              "order": 4,
+              "shotType": "medium",
+              "description": "Seris indicates the captain riding ahead, identifying the source of the soldier’s borrowed mannerisms.",
+              "image": { "assetId": "page-2-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-2-seris-speech-2",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris",
+                  "text": "The man\nwhose personality\nhe is\nborrowing.",
+                  "position": { "x": 0.035, "y": 0.04, "width": 0.46, "height": 0.36 },
+                  "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.043, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.12, "letterSpacing": 0.003, "paddingX": 0.58, "paddingY": 0.38 },
+                  "leader": { "enabled": true, "targetX": 0.8, "targetY": 0.235, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-2-panel-5",
+              "order": 5,
+              "shotType": "close-up",
+              "description": "The soldier’s amusement disappears as his hand instinctively touches the Mark near his jaw.",
+              "image": { "assetId": "page-2-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-2-panel-6",
+              "order": 6,
+              "shotType": "medium close-up",
+              "description": "The marked soldier turns toward the cart and orders the others to silence Seris.",
+              "image": { "assetId": "page-2-image-6", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-2-soldier-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "soldier",
+                  "speaker": "Soldier",
+                  "text": "Silence her.",
+                  "position": { "x": 0.035, "y": 0.035, "width": 0.38, "height": 0.15 },
+                  "style": { "fillColor": "#111713", "fillOpacity": 0.62, "textColor": "#edf0e8", "borderColor": "#71836b", "borderWidth": 0, "fontSize": 0.047, "fontWeight": 540, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.6, "paddingY": 0.4 },
+                  "leader": { "enabled": true, "targetX": 0.43, "targetY": 0.185, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "page-3",
+          "title": "The Drawing",
+          "layoutId": "layout-5-claustrophobic-dialogue",
+          "themeId": "charcoal",
+          "panels": [
+            {
+              "id": "page-3-panel-1",
+              "order": 1,
+              "shotType": "wide",
+              "description": "Lucen rides directly beside the prison cart while Seris watches him through the bars, establishing their new proximity.",
+              "image": { "assetId": "page-3-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-3-panel-2",
+              "order": 2,
+              "shotType": "medium close-up",
+              "description": "Seris leans closer to the bars and calmly corrects Lucen's understanding of the Marks.",
+              "image": { "assetId": "page-3-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-3-seris-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris",
+                  "text": "No. They dilute it.",
+                  "position": { "x": 0.51, "y": 0.045, "width": 0.44, "height": 0.15 },
+                  "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.047, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.004, "paddingX": 0.62, "paddingY": 0.44 },
+                  "leader": { "enabled": true, "targetX": 0.47, "targetY": 0.43, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-3-panel-3",
+              "order": 3,
+              "shotType": "detail",
+              "description": "Rain beads on Lucen's open collar, exposing the pale branching scar where his Mark once was while Seris speaks from off-panel.",
+              "image": { "assetId": "page-3-image-3", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-3-seris-speech-2",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris (off-panel)",
+                  "text": "Yours was removed.",
+                  "position": { "x": 0.045, "y": 0.045, "width": 0.66, "height": 0.15 },
+                  "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.055, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.004, "paddingX": 0.62, "paddingY": 0.44 },
+                  "leader": { "enabled": false, "targetX": 0.5, "targetY": 0.5, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-3-panel-4",
+              "order": 4,
+              "shotType": "close-up",
+              "description": "Lucen's expression hardens as he gives Seris a clipped, defensive answer.",
+              "image": { "assetId": "page-3-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-3-lucen-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "lucen",
+                  "speaker": "Lucen",
+                  "text": "Burned out.",
+                  "position": { "x": 0.53, "y": 0.055, "width": 0.42, "height": 0.14 },
+                  "style": { "fillColor": "#181318", "fillOpacity": 0.64, "textColor": "#f4ece3", "borderColor": "#944953", "borderWidth": 0, "fontSize": 0.058, "fontWeight": 520, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.62, "paddingY": 0.42 },
+                  "leader": { "enabled": true, "targetX": 0.31, "targetY": 0.45, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-3-panel-5",
+              "order": 5,
+              "shotType": "close-up",
+              "description": "Seris gives Lucen a faint knowing smile and distinguishes the destroyed drawing from the Mark itself.",
+              "image": { "assetId": "page-3-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-3-seris-speech-3",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris",
+                  "text": "The drawing was\nburned out.",
+                  "position": { "x": 0.04, "y": 0.055, "width": 0.46, "height": 0.23 },
+                  "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.052, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.14, "letterSpacing": 0.003, "paddingX": 0.62, "paddingY": 0.42 },
+                  "leader": { "enabled": true, "targetX": 0.59, "targetY": 0.5, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "page-4",
+          "title": "The Attack",
+          "layoutId": "layout-5-page-04-reveal",
+          "themeId": "charcoal",
+          "panels": [
+            {
+              "id": "page-4-panel-1",
+              "order": 1,
+              "shotType": "wide",
+              "description": "The dead deer dominates the muddy road foreground; the convoy has stopped behind it, and the obstacle feels deliberately staged.",
+              "image": { "assetId": "page-4-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-4-panel-2",
+              "order": 2,
+              "shotType": "medium wide",
+              "description": "The captain raises one hand while several soldiers halt in precisely matching poses; their synchronization is the focus.",
+              "image": { "assetId": "page-4-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-4-panel-3",
+              "order": 3,
+              "shotType": "close-up",
+              "description": "Lucen's eyes shift toward the soldiers as his expression changes from irritation to suspicion.",
+              "image": { "assetId": "page-4-image-3", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-4-panel-4",
+              "order": 4,
+              "shotType": "wide reveal",
+              "description": "Among the uphill trees, a huge human-shaped creature crouches in broken armour; its spread Mark and reshaped arm are clearly readable.",
+              "image": { "assetId": "page-4-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-4-panel-5",
+              "order": 5,
+              "shotType": "action wide",
+              "description": "The creature explodes from the treeline, traveling diagonally from upper-left toward the cart at lower-right as branches and mud break behind it, cut before impact.",
+              "image": { "assetId": "page-4-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            }
+          ]
+        },
+        {
+          "id": "page-5",
+          "title": "The Marked Hunter",
+          "layoutId": "layout-5-page-05-formation",
+          "themeId": "charcoal",
+          "panels": [
+            {
+              "id": "page-5-panel-1",
+              "order": 1,
+              "shotType": "action wide",
+              "description": "The marked hunter crashes into exactly two soldiers and sends them aside; its transformed arm dominates the impact.",
+              "image": { "assetId": "page-5-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-5-panel-2",
+              "order": 2,
+              "shotType": "medium",
+              "description": "The captain turns and shouts an order as the marked soldiers begin to regroup.",
+              "image": { "assetId": "page-5-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-5-captain-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "soldier",
+                  "speaker": "Captain",
+                  "text": "Formation!",
+                  "position": { "x": 0.055, "y": 0.055, "width": 0.42, "height": 0.16 },
+                  "leader": { "enabled": true, "targetX": 0.52, "targetY": 0.31, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-5-panel-3",
+              "order": 3,
+              "shotType": "wide action",
+              "description": "The marked soldiers immediately lock into a coordinated defensive formation around the cart. Preserve the complete width of the formation with conservative cropping.",
+              "image": { "assetId": "page-5-image-3", "scale": 1.12, "offsetX": 0, "offsetY": 0, "fitMode": "contain" },
+              "textElements": []
+            },
+            {
+              "id": "page-5-panel-4",
+              "order": 4,
+              "shotType": "medium close-up",
+              "description": "Lucen begins drawing his sword but hesitates for half a second. Keep his face and both sword hands visible so the incomplete draw and uncertainty read clearly.",
+              "image": { "assetId": "page-5-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-5-panel-5",
+              "order": 5,
+              "shotType": "close-up",
+              "description": "From behind the bars, Seris watches Lucen and realizes that he noticed his missing supernatural instinct. Keep her face and the bars visible.",
+              "image": { "assetId": "page-5-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            }
+          ]
+        },
+        {
+          "id": "page-6",
+          "title": "Lucen Without Power",
+          "kind": "story",
+          "layoutId": "layout-5-page-06-failed-attack",
+          "themeId": "charcoal",
+          "panels": [
+            {
+              "id": "page-6-panel-1",
+              "order": 1,
+              "shotType": "wide action",
+              "description": "Lucen engages the marked Hunter. The full-width panel establishes his skilled but fully human attack.",
+              "image": { "assetId": "page-6-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-6-panel-2",
+              "order": 2,
+              "shotType": "medium action",
+              "description": "The Hunter knocks Lucen's sword away in one decisive motion.",
+              "image": { "assetId": "page-6-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-6-panel-3",
+              "order": 3,
+              "shotType": "medium action",
+              "description": "Now unarmed, Lucen ducks beneath the Hunter's transformed arm.",
+              "image": { "assetId": "page-6-image-3", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-6-panel-4",
+              "order": 4,
+              "shotType": "memory flash",
+              "description": "A pale-silver memory interruption: a younger Lucen fights effortlessly with his old supernatural instinct.",
+              "borderColor": "#cbd4df",
+              "borderWidth": 0.002,
+              "imageTreatment": "memory",
+              "image": { "assetId": "page-6-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-6-panel-5",
+              "order": 5,
+              "shotType": "wide consequence",
+              "description": "The cold blue-gray present returns sharply as Lucen falls beneath Seris's cart window.",
+              "image": { "assetId": "page-6-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            }
+          ]
+        },
+        {
+          "id": "page-7",
+          "title": "Seris's Offer",
+          "kind": "story",
+          "layoutId": "layout-5-page-07-offer",
+          "themeId": "charcoal",
+          "panels": [
+            {
+              "id": "page-7-panel-1",
+              "order": 1,
+              "shotType": "wide spatial",
+              "description": "The Hunter turns toward the prison cart, reorienting the threat toward Seris.",
+              "image": { "assetId": "page-7-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-7-panel-2",
+              "order": 2,
+              "shotType": "tight portrait",
+              "description": "Seris's restraint Marks activate beneath her skin as the Hunter turns toward the cart.",
+              "image": { "assetId": "page-7-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-7-panel-3",
+              "order": 3,
+              "shotType": "wide dialogue",
+              "description": "Lucen catches his breath beside the cart while Seris calmly tells him to open the collar. Reserve balloon space beside Seris.",
+              "image": { "assetId": "page-7-image-3", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-7-seris-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris",
+                  "text": "Open the collar.",
+                  "position": { "x": 0.68, "y": 0.055, "width": 0.28, "height": 0.22 },
+                  "leader": { "enabled": true, "targetX": 0.79, "targetY": 0.52, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-7-panel-4",
+              "order": 4,
+              "shotType": "shallow reaction strip",
+              "description": "Lucen refuses with dry certainty; keep his expression and collarbone scar visible.",
+              "image": { "assetId": "page-7-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-7-lucen-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "lucen",
+                  "speaker": "Lucen",
+                  "text": "Absolutely not.",
+                  "position": { "x": 0.035, "y": 0.08, "width": 0.3, "height": 0.58 },
+                  "leader": { "enabled": true, "targetX": 0.4, "targetY": 0.46, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-7-panel-5",
+              "order": 5,
+              "shotType": "wide threat",
+              "description": "The Hunter advances through the destroyed escort toward Lucen. Preserve the Hunter on the left and Lucen's cropped viewpoint on the right with conservative cropping.",
+              "image": { "assetId": "page-7-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "contain" },
+              "textElements": [
+                {
+                  "id": "page-7-seris-speech-2",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris (off-panel)",
+                  "text": "Then die principled.",
+                  "position": { "x": 0.035, "y": 0.055, "width": 0.3, "height": 0.18 },
+                  "leader": { "enabled": false, "targetX": 0.5, "targetY": 0.5, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

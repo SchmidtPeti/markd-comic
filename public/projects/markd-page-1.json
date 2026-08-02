@@ -27,7 +27,12 @@
     { "id": "page-2-image-3", "name": "Page 2 — Lucen turns", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-3.png" },
     { "id": "page-2-image-4", "name": "Page 2 — Seris identifies the captain", "mimeType": "image/png", "width": 1111, "height": 1024, "source": "/projects/markd-page-2-images/panel-4.png" },
     { "id": "page-2-image-5", "name": "Page 2 — Soldier touches his Mark", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-5.png" },
-    { "id": "page-2-image-6", "name": "Page 2 — Silence her", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-6.png" }
+    { "id": "page-2-image-6", "name": "Page 2 — Silence her", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-6.png" },
+    { "id": "page-3-image-1", "name": "Page 3 — Lucen beside the cart", "mimeType": "image/png", "width": 1942, "height": 809, "source": "/projects/markd-page-3-images/panel-1.png" },
+    { "id": "page-3-image-2", "name": "Page 3 — Seris: They dilute it", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-3-images/panel-2.png" },
+    { "id": "page-3-image-3", "name": "Page 3 — Lucen's burned mark", "mimeType": "image/png", "width": 1254, "height": 1254, "source": "/projects/markd-page-3-images/panel-3.png" },
+    { "id": "page-3-image-4", "name": "Page 3 — Lucen: Burned out", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-3-images/panel-4.png" },
+    { "id": "page-3-image-5", "name": "Page 3 — Seris reveals the drawing", "mimeType": "image/png", "width": 1448, "height": 1086, "source": "/projects/markd-page-3-images/panel-5.png" }
   ],
   "chapters": [
     {
@@ -287,6 +292,110 @@
                   "position": { "x": 0.035, "y": 0.035, "width": 0.38, "height": 0.15 },
                   "style": { "fillColor": "#111713", "fillOpacity": 0.62, "textColor": "#edf0e8", "borderColor": "#71836b", "borderWidth": 0, "fontSize": 0.047, "fontWeight": 540, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.6, "paddingY": 0.4 },
                   "leader": { "enabled": true, "targetX": 0.43, "targetY": 0.185, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "page-3",
+          "title": "The Drawing",
+          "layoutId": "layout-5-claustrophobic-dialogue",
+          "themeId": "charcoal",
+          "panels": [
+            {
+              "id": "page-3-panel-1",
+              "order": 1,
+              "shotType": "wide",
+              "description": "Lucen rides directly beside the prison cart while Seris watches him through the bars, establishing their new proximity.",
+              "image": { "assetId": "page-3-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": []
+            },
+            {
+              "id": "page-3-panel-2",
+              "order": 2,
+              "shotType": "medium close-up",
+              "description": "Seris leans closer to the bars and calmly corrects Lucen's understanding of the Marks.",
+              "image": { "assetId": "page-3-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-3-seris-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris",
+                  "text": "No. They dilute it.",
+                  "position": { "x": 0.51, "y": 0.045, "width": 0.44, "height": 0.15 },
+                  "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.047, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.004, "paddingX": 0.62, "paddingY": 0.44 },
+                  "leader": { "enabled": true, "targetX": 0.47, "targetY": 0.43, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-3-panel-3",
+              "order": 3,
+              "shotType": "detail",
+              "description": "Rain beads on Lucen's open collar, exposing the pale branching scar where his Mark once was while Seris speaks from off-panel.",
+              "image": { "assetId": "page-3-image-3", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-3-seris-speech-2",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris (off-panel)",
+                  "text": "Yours was removed.",
+                  "position": { "x": 0.045, "y": 0.045, "width": 0.66, "height": 0.15 },
+                  "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.055, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.004, "paddingX": 0.62, "paddingY": 0.44 },
+                  "leader": { "enabled": false, "targetX": 0.5, "targetY": 0.5, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-3-panel-4",
+              "order": 4,
+              "shotType": "close-up",
+              "description": "Lucen's expression hardens as he gives Seris a clipped, defensive answer.",
+              "image": { "assetId": "page-3-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-3-lucen-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "lucen",
+                  "speaker": "Lucen",
+                  "text": "Burned out.",
+                  "position": { "x": 0.53, "y": 0.055, "width": 0.42, "height": 0.14 },
+                  "style": { "fillColor": "#181318", "fillOpacity": 0.64, "textColor": "#f4ece3", "borderColor": "#944953", "borderWidth": 0, "fontSize": 0.058, "fontWeight": 520, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.62, "paddingY": 0.42 },
+                  "leader": { "enabled": true, "targetX": 0.31, "targetY": 0.45, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
+            },
+            {
+              "id": "page-3-panel-5",
+              "order": 5,
+              "shotType": "close-up",
+              "description": "Seris gives Lucen a faint knowing smile and distinguishes the destroyed drawing from the Mark itself.",
+              "image": { "assetId": "page-3-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "textElements": [
+                {
+                  "id": "page-3-seris-speech-3",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "speaker": "Seris",
+                  "text": "The drawing was\nburned out.",
+                  "position": { "x": 0.04, "y": 0.055, "width": 0.46, "height": 0.23 },
+                  "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.052, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.14, "letterSpacing": 0.003, "paddingX": 0.62, "paddingY": 0.42 },
+                  "leader": { "enabled": true, "targetX": 0.59, "targetY": 0.5, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
                   "autoSize": false
                 }
               ]

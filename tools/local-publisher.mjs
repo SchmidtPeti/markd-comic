@@ -55,13 +55,47 @@ function githubPagesUrl(remote) {
   return `https://${owner.toLowerCase()}.github.io/${repository}/`;
 }
 
+async function resolveGitHubRemote() {
+  const preferred = [process.env.MARKD_PUBLISH_REMOTE, "github", "origin"].filter(Boolean);
+  const { stdout: configured } = await git("remote");
+  const candidates = [...new Set([...preferred, ...configured.split(/\r?\n/).filter(Boolean)])];
+  for (const name of candidates) {
+    try {
+      const { stdout: url } = await git("remote", "get-url", name);
+      if (/github\.com[/:]/i.test(url)) return { name, url: url.trim() };
+    } catch {
+      // Keep checking the remaining configured remotes.
+    }
+  }
+  throw new Error("No GitHub remote was found. Add the GitHub repository as 'origin' or 'github'.");
+}
+
+async function waitForDeployment(url, publishedAt) {
+  if (!url) return false;
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    try {
+      const response = await fetch(`${url}manifest.json?publish=${encodeURIComponent(publishedAt)}`, { cache: "no-store" });
+      if (response.ok && (await response.json()).publishedAt === publishedAt) return true;
+    } catch {
+      // GitHub Pages may be unavailable for a short time during deployment.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 4000));
+  }
+  return false;
+}
+
 function validateManifest(value, fileNames) {
   if (!value || typeof value !== "object" || !Array.isArray(value.pages) || value.pages.length === 0) throw new Error("The comic manifest is empty.");
   if (value.pages.length !== fileNames.length) throw new Error("The page list does not match the uploaded PNG files.");
   const pages = value.pages.map((page, index) => {
     const expectedFile = `pages/${fileNames[index]}`;
     if (!page || typeof page !== "object" || page.file !== expectedFile) throw new Error(`Invalid page entry ${index + 1}.`);
-    return { id: String(page.id || `page-${index + 1}`).slice(0, 120), title: String(page.title || `Page ${index + 1}`).slice(0, 160), file: expectedFile };
+    return {
+      id: String(page.id || `page-${index + 1}`).slice(0, 120),
+      title: String(page.title || `Page ${index + 1}`).slice(0, 160),
+      kind: page.kind === "cover" ? "cover" : "story",
+      file: expectedFile,
+    };
   });
   return {
     title: String(value.title || "Markd").slice(0, 160),
@@ -74,14 +108,9 @@ function validateManifest(value, fileNames) {
 }
 
 async function publish(form) {
-  let remote = "";
+  let remote = null;
   if (!skipPush) {
-    try {
-      ({ stdout: remote } = await git("remote", "get-url", "github"));
-    } catch {
-      throw new Error("GitHub remote is not configured yet. Add a remote named 'github' first.");
-    }
-    if (!/github\.com[/:]/i.test(remote)) throw new Error("The 'github' remote does not point to GitHub.");
+    remote = await resolveGitHubRemote();
   }
 
   const files = form.getAll("pages");
@@ -109,8 +138,14 @@ async function publish(form) {
   await git("add", "--", "published");
   const { stdout: staged } = await git("diff", "--cached", "--name-only", "--", "published");
   if (staged.trim()) await git("commit", "-m", `Publish ${manifest.title} (${files.length} pages)`, "--", "published");
-  await git("push", "github", `HEAD:${branch}`);
-  return { message: `Published ${files.length} pages.`, url: githubPagesUrl(remote) };
+  await git("push", remote.name, `HEAD:${branch}`);
+  const url = githubPagesUrl(remote.url);
+  const deployed = await waitForDeployment(url, manifest.publishedAt);
+  return {
+    message: deployed ? `Published ${files.length} pages.` : `Uploaded ${files.length} pages. GitHub Pages is still updating.`,
+    url,
+    deployed,
+  };
 }
 
 const server = createServer(async (request, response) => {
@@ -142,6 +177,5 @@ const server = createServer(async (request, response) => {
 
 server.listen(port, host, () => {
   console.log(`Markd publisher ready at http://${host}:${port}`);
-  if (!skipPush) console.log("Publish target: GitHub remote named 'github'");
+  if (!skipPush) console.log("Publish target: an automatically detected GitHub remote");
 });
-

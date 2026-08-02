@@ -5,21 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#12120f">
   <title>Markd — Comic Viewer</title>
-  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="viewer.css?v=4">
 </head>
 <body>
   <header class="viewer-header">
     <a class="wordmark" href="./" aria-label="Markd comic home"><span>M</span><strong id="comic-title">MARKD</strong></a>
     <div class="page-status" aria-live="polite"><span id="page-title">Loading…</span><b id="page-number"></b></div>
-    <button id="fullscreen" class="header-button" type="button">Full screen</button>
+    <div class="header-actions">
+      <div class="reader-controls" aria-label="Reading view controls">
+        <div class="control-group" aria-label="Page zoom">
+          <button id="zoom-out" class="control-button icon-button" type="button" aria-label="Zoom out" title="Zoom out (−)">−</button>
+          <button id="zoom-reset" class="control-button zoom-value" type="button" aria-label="Reset zoom" title="Reset zoom (0)">100%</button>
+          <button id="zoom-in" class="control-button icon-button" type="button" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        </div>
+        <div class="control-group view-controls" aria-label="Page fitting">
+          <button id="fit-page" class="control-button" type="button" aria-pressed="true">Fit page</button>
+          <button id="fit-width" class="control-button" type="button" aria-pressed="false">Fill width</button>
+        </div>
+      </div>
+      <button id="fullscreen" class="header-button" type="button">Full screen</button>
+    </div>
   </header>
   <main id="viewer" class="viewer" tabindex="0">
     <button id="previous" class="nav-button previous" type="button" aria-label="Previous page">‹</button>
-    <figure class="page-frame"><img id="comic-page" alt=""><div id="loading" class="loading">Loading page…</div></figure>
+    <figure id="page-frame" class="page-frame">
+      <div id="page-stage" class="page-stage">
+        <div id="page-surface" class="page-surface"><img id="comic-page" alt=""></div>
+      </div>
+      <div id="loading" class="loading">Loading page…</div>
+    </figure>
     <button id="next" class="nav-button next" type="button" aria-label="Next page">›</button>
   </main>
-  <footer><span>Use ← and → to turn pages</span><div id="page-dots" class="page-dots" aria-label="Page navigation"></div></footer>
-  <script src="viewer.js" defer></script>
+  <footer><span>← / → pages · + / − zoom · 0 fit page</span><div id="page-dots" class="page-dots" aria-label="Page navigation"></div></footer>
+  <script src="viewer.js?v=3" defer></script>
 </body>
 </html>
-

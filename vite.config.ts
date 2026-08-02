@@ -42,11 +42,14 @@ export default defineConfig(async () => {
 
   // Wrangler snapshots its log path while the Cloudflare plugin is imported.
   const { cloudflare } = await import("@cloudflare/vite-plugin");
+  const requestedDevPort = Number(process.env.MARKD_DEV_PORT);
+  const hasRequestedDevPort = Number.isInteger(requestedDevPort) && requestedDevPort > 0 && requestedDevPort < 65536;
 
   return {
-    server: isCodexSeatbeltSandbox
-      ? { watch: { useFsEvents: false, usePolling: true } }
-      : undefined,
+    server: {
+      ...(isCodexSeatbeltSandbox ? { watch: { useFsEvents: false, usePolling: true } } : {}),
+      ...(hasRequestedDevPort ? { port: requestedDevPort, strictPort: true } : {}),
+    },
     plugins: [
       vinext(),
       sites(),

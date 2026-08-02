@@ -14,4 +14,12 @@ describe("crop positioning", () => {
     expect(clampOffset(0.8, 0.25)).toBe(0.25);
     expect(clampOffset(-0.8, 0.25)).toBe(-0.25);
   });
+
+  it("supports conservative contain geometry without cropping", () => {
+    const geometry = getCropGeometry(1942, 809, 800, 800, 1, "contain");
+    expect(geometry.widthRatio).toBe(1);
+    expect(geometry.heightRatio).toBeLessThan(1);
+    expect(geometry.maxOffsetX).toBe(0);
+    expect(geometry.maxOffsetY).toBe(0);
+  });
 });

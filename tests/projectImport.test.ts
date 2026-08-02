@@ -26,6 +26,63 @@ describe("story JSON import", () => {
     expect(page.panels[2].frame.width).toBeCloseTo(.49248, 5);
   });
 
+  it("imports the asymmetric five-panel claustrophobic dialogue layout", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ layoutId: "layout-5-claustrophobic-dialogue", panels: [{}, {}, {}, {}, {}] }] }] });
+    const page = project.chapters[0].pages[0];
+    expect(page.layoutId).toBe("layout-5-claustrophobic-dialogue");
+    expect(page.panels[0].frame.width).toBeCloseTo(.93, 5);
+    expect(page.panels[1].frame.width).toBeCloseTo(.5472, 5);
+    expect(page.panels[2].frame.width).toBeCloseTo(.3648, 5);
+    expect(page.panels[3].frame.width).toBeCloseTo(.3648, 5);
+    expect(page.panels[4].frame.width).toBeCloseTo(.5472, 5);
+  });
+
+  it("imports the Page 04 reveal hierarchy", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ layoutId: "layout-5-page-04-reveal", panels: [{}, {}, {}, {}, {}] }] }] });
+    const frames = project.chapters[0].pages[0].panels.map((panel) => panel.frame);
+    expect(project.chapters[0].pages[0].layoutId).toBe("layout-5-page-04-reveal");
+    expect(frames[1].width / (frames[1].width + frames[2].width)).toBeCloseTo(.6, 5);
+    expect(frames[3].height).toBeGreaterThan(frames[0].height);
+    expect(frames[4].width).toBeCloseTo(.93, 5);
+  });
+
+  it("imports the Page 05 impact hierarchy", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ layoutId: "layout-5-page-05-impact", panels: [{}, {}, {}, {}, {}] }] }] });
+    const frames = project.chapters[0].pages[0].panels.map((panel) => panel.frame);
+    expect(project.chapters[0].pages[0].layoutId).toBe("layout-5-page-05-impact");
+    expect(frames[1].width / (frames[1].width + frames[2].width)).toBeCloseTo(.35, 5);
+    expect(frames[3].width / (frames[3].width + frames[4].width)).toBeCloseTo(.6, 5);
+    expect(frames[0].height).toBeGreaterThan(frames[1].height);
+  });
+
+  it("imports a full-bleed cover as a distinct page kind", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ kind: "cover", layoutId: "layout-cover", panels: [{}] }] }] });
+    const page = project.chapters[0].pages[0];
+    expect(page.kind).toBe("cover");
+    expect(page.layoutId).toBe("layout-cover");
+    expect(page.panels[0].frame).toEqual({ x: 0, y: 0, width: 1, height: 1 });
+  });
+
+  it("imports the Page 05 formation layout and conservative crop", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ layoutId: "layout-5-page-05-formation", panels: [{}, {}, { image: { source: "/formation.png", fitMode: "contain" } }, {}, {}] }] }] });
+    const page = project.chapters[0].pages[0];
+    expect(page.panels[1].frame.width / (page.panels[1].frame.width + page.panels[2].frame.width)).toBeCloseTo(.3, 5);
+    expect(page.panels[3].frame.width / (page.panels[3].frame.width + page.panels[4].frame.width)).toBeCloseTo(.7, 5);
+    expect(page.panels[2].image?.fitMode).toBe("contain");
+  });
+
+  it("imports Page 06 memory treatment and Page 07 hierarchy", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [
+      { layoutId: "layout-5-page-06-failed-attack", panels: [{}, {}, {}, { imageTreatment: "memory", borderColor: "#cbd4df", borderWidth: .002 }, {}] },
+      { layoutId: "layout-5-page-07-offer", panels: [{}, {}, {}, {}, {}] },
+    ] }] });
+    const memory = project.chapters[0].pages[0].panels[3];
+    const offer = project.chapters[0].pages[1];
+    expect(memory).toMatchObject({ imageTreatment: "memory", borderColor: "#cbd4df", borderWidth: .002 });
+    expect(offer.panels[0].frame.width / (offer.panels[0].frame.width + offer.panels[1].frame.width)).toBeCloseTo(.7, 5);
+    expect(offer.panels[3].frame.height).toBeLessThan(offer.panels[4].frame.height);
+  });
+
   it("imports editable speech, thought, and narration objects", () => {
     const project = importStoryJson({ schemaVersion: "1.0", chapters: [{ pages: [{ panels: [{ textElements: [
       { id: "speech-1", type: "speech", text: "Hello", speaker: "Lucen", position: { x: .2, y: .1, width: .4, height: .25 }, style: { fontSize: .12, fillColor: "#ffeecc" } },

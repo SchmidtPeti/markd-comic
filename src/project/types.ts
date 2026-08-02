@@ -1,5 +1,6 @@
 export type NormalizedRect = { x: number; y: number; width: number; height: number };
 export type PageThemeId = "paper" | "charcoal" | "midnight";
+export type ComicPageKind = "cover" | "story";
 export type TextElementType = "speech" | "thought" | "narration" | "caption" | "sfx";
 export type LetteringPresentation = "editorial-speech" | "minimal-thought" | "editorial-narration";
 export type LetteringTone = "dark" | "light" | "warm";
@@ -51,8 +52,19 @@ export type TextElement = {
   hidden?: boolean;
 };
 export type ImageTransform = { assetId: string; scale: number; offsetX: number; offsetY: number; rotation: number; fitMode: "cover" | "contain" };
-export type ComicPanel = { id: string; order: number; description: string; shotType?: string; frame: NormalizedRect; image?: ImageTransform; textElements: TextElement[] };
-export type ComicPage = { id: string; title: string; layoutId: string; themeId?: PageThemeId; panels: ComicPanel[] };
+export type ComicPanel = {
+  id: string;
+  order: number;
+  description: string;
+  shotType?: string;
+  frame: NormalizedRect;
+  image?: ImageTransform;
+  textElements: TextElement[];
+  borderColor?: string;
+  borderWidth?: number;
+  imageTreatment?: "memory";
+};
+export type ComicPage = { id: string; title: string; kind?: ComicPageKind; layoutId: string; themeId?: PageThemeId; panels: ComicPanel[] };
 export type ComicChapter = { id: string; title: string; pages: ComicPage[] };
 export type ComicAsset = { id: string; name: string; mimeType: string; width: number; height: number; source?: string };
 export type ComicProject = {

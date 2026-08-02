@@ -11,10 +11,13 @@ export function getCropGeometry(
   panelWidth: number,
   panelHeight: number,
   scale: number,
+  fitMode: "cover" | "contain" = "cover",
 ): CropGeometry {
-  const coverScale = Math.max(panelWidth / imageWidth, panelHeight / imageHeight);
-  const widthRatio = imageWidth * coverScale / panelWidth;
-  const heightRatio = imageHeight * coverScale / panelHeight;
+  const fitScale = fitMode === "contain"
+    ? Math.min(panelWidth / imageWidth, panelHeight / imageHeight)
+    : Math.max(panelWidth / imageWidth, panelHeight / imageHeight);
+  const widthRatio = imageWidth * fitScale / panelWidth;
+  const heightRatio = imageHeight * fitScale / panelHeight;
   return {
     widthRatio,
     heightRatio,

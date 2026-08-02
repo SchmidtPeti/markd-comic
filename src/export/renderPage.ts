@@ -159,21 +159,23 @@ export async function renderPagePngBlob(project: ComicProject, page: ComicPage, 
     context.clip();
     if (panel.image && assetUrls[panel.image.assetId]) {
       const image = await loadImage(assetUrls[panel.image.assetId]);
-      const cover = Math.max(width / image.naturalWidth, height / image.naturalHeight) * panel.image.scale;
-      const drawWidth = image.naturalWidth * cover;
-      const drawHeight = image.naturalHeight * cover;
-      const geometry = getCropGeometry(image.naturalWidth, image.naturalHeight, width, height, panel.image.scale);
+      const baseScale = (panel.image.fitMode === "contain" ? Math.min : Math.max)(width / image.naturalWidth, height / image.naturalHeight) * panel.image.scale;
+      const drawWidth = image.naturalWidth * baseScale;
+      const drawHeight = image.naturalHeight * baseScale;
+      const geometry = getCropGeometry(image.naturalWidth, image.naturalHeight, width, height, panel.image.scale, panel.image.fitMode);
       const drawX = x + (width - drawWidth) / 2 + clampOffset(panel.image.offsetX, geometry.maxOffsetX) * width;
       const drawY = y + (height - drawHeight) / 2 + clampOffset(panel.image.offsetY, geometry.maxOffsetY) * height;
+      if (panel.imageTreatment === "memory") context.filter = "sepia(0.28) saturate(0.62) brightness(1.08) contrast(0.92)";
       context.drawImage(image, drawX, drawY, drawWidth, drawHeight);
+      context.filter = "none";
     } else {
       context.fillStyle = pageTheme.emptyPanelColor;
       context.fillRect(x, y, width, height);
     }
     for (const element of panel.textElements) drawTextElement(context, element, project.letteringPalettes ?? [], x, y, width, height);
     context.restore();
-    context.strokeStyle = pageTheme.panelBorderColor;
-    context.lineWidth = Math.max(6, canvas.width * .004);
+    context.strokeStyle = panel.borderColor ?? pageTheme.panelBorderColor;
+    context.lineWidth = panel.borderWidth !== undefined ? Math.max(2, canvas.width * panel.borderWidth) : Math.max(6, canvas.width * .004);
     context.strokeRect(x, y, width, height);
   }
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
