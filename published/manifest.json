@@ -1,6 +1,21 @@
 {
   "title": "Markd — The Dead Mark",
-  "publishedAt": "2026-08-02T20:36:03.150Z",
+  "titleTranslations": {
+    "hu": "Markd — A Holt Jel"
+  },
+  "publishedAt": "2026-08-03T16:03:07.652Z",
+  "readingDirection": "ltr",
+  "defaultLanguage": "en",
+  "languages": [
+    {
+      "code": "en",
+      "label": "English"
+    },
+    {
+      "code": "hu",
+      "label": "Magyar"
+    }
+  ],
   "pageSize": {
     "width": 1600,
     "height": 2400
@@ -9,50 +24,106 @@
     {
       "id": "chapter-1-cover",
       "title": "Cover",
+      "titleTranslations": {
+        "hu": "Borító"
+      },
       "kind": "cover",
-      "file": "pages/page-001.png"
+      "file": "pages/page-001.png",
+      "files": {
+        "en": "pages/page-001.png",
+        "hu": "pages/page-001.png"
+      }
     },
     {
       "id": "page-1",
       "title": "The Escort",
+      "titleTranslations": {
+        "hu": "A kíséret"
+      },
       "kind": "story",
-      "file": "pages/page-002.png"
+      "file": "pages/page-002.png",
+      "files": {
+        "en": "pages/page-002.png",
+        "hu": "pages/page-002-hu.png"
+      }
     },
     {
       "id": "page-2",
       "title": "First Impressions",
+      "titleTranslations": {
+        "hu": "Első benyomások"
+      },
       "kind": "story",
-      "file": "pages/page-003.png"
+      "file": "pages/page-003.png",
+      "files": {
+        "en": "pages/page-003.png",
+        "hu": "pages/page-003-hu.png"
+      }
     },
     {
       "id": "page-3",
       "title": "The Drawing",
+      "titleTranslations": {
+        "hu": "A rajz"
+      },
       "kind": "story",
-      "file": "pages/page-004.png"
+      "file": "pages/page-004.png",
+      "files": {
+        "en": "pages/page-004.png",
+        "hu": "pages/page-004-hu.png"
+      }
     },
     {
       "id": "page-4",
       "title": "The Attack",
+      "titleTranslations": {
+        "hu": "A támadás"
+      },
       "kind": "story",
-      "file": "pages/page-005.png"
+      "file": "pages/page-005.png",
+      "files": {
+        "en": "pages/page-005.png",
+        "hu": "pages/page-005.png"
+      }
     },
     {
       "id": "page-5",
       "title": "The Marked Hunter",
+      "titleTranslations": {
+        "hu": "A megjelölt vadász"
+      },
       "kind": "story",
-      "file": "pages/page-006.png"
+      "file": "pages/page-006.png",
+      "files": {
+        "en": "pages/page-006.png",
+        "hu": "pages/page-006-hu.png"
+      }
     },
     {
       "id": "page-6",
       "title": "Lucen Without Power",
+      "titleTranslations": {
+        "hu": "Lucen erő nélkül"
+      },
       "kind": "story",
-      "file": "pages/page-007.png"
+      "file": "pages/page-007.png",
+      "files": {
+        "en": "pages/page-007.png",
+        "hu": "pages/page-007.png"
+      }
     },
     {
       "id": "page-7",
       "title": "Seris's Offer",
+      "titleTranslations": {
+        "hu": "Seris ajánlata"
+      },
       "kind": "story",
-      "file": "pages/page-008.png"
+      "file": "pages/page-008.png",
+      "files": {
+        "en": "pages/page-008.png",
+        "hu": "pages/page-008-hu.png"
+      }
     }
   ]
 }

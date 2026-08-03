@@ -4,39 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#12120f">
-  <title>Markd — Comic Viewer</title>
-  <link rel="stylesheet" href="viewer.css?v=4">
+  <title>Markd &mdash; Comic Reader</title>
+  <link rel="stylesheet" href="viewer.css?v=6">
 </head>
 <body>
   <header class="viewer-header">
-    <a class="wordmark" href="./" aria-label="Markd comic home"><span>M</span><strong id="comic-title">MARKD</strong></a>
-    <div class="page-status" aria-live="polite"><span id="page-title">Loading…</span><b id="page-number"></b></div>
+    <a class="wordmark" href="./" aria-label="Markd comic home"><span aria-hidden="true">M</span><strong id="comic-title">MARKD</strong></a>
+    <div class="page-status" aria-live="polite" aria-atomic="true"><span id="page-title">Loading&hellip;</span><b id="page-number"></b></div>
     <div class="header-actions">
       <div class="reader-controls" aria-label="Reading view controls">
         <div class="control-group" aria-label="Page zoom">
-          <button id="zoom-out" class="control-button icon-button" type="button" aria-label="Zoom out" title="Zoom out (−)">−</button>
-          <button id="zoom-reset" class="control-button zoom-value" type="button" aria-label="Reset zoom" title="Reset zoom (0)">100%</button>
-          <button id="zoom-in" class="control-button icon-button" type="button" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          <button id="zoom-out" class="control-button icon-button" type="button" aria-label="Zoom out" aria-keyshortcuts="-" title="Zoom out (-)">&minus;</button>
+          <button id="zoom-reset" class="control-button zoom-value" type="button" aria-label="Reset zoom" aria-keyshortcuts="0" title="Reset zoom (0)">100%</button>
+          <button id="zoom-in" class="control-button icon-button" type="button" aria-label="Zoom in" aria-keyshortcuts="+" title="Zoom in (+)">+</button>
         </div>
         <div class="control-group view-controls" aria-label="Page fitting">
-          <button id="fit-page" class="control-button" type="button" aria-pressed="true">Fit page</button>
-          <button id="fit-width" class="control-button" type="button" aria-pressed="false">Fill width</button>
+          <button id="fit-auto" class="control-button" type="button" aria-pressed="true" title="Fit automatically to this screen">Auto</button>
+          <button id="fit-page" class="control-button" type="button" aria-pressed="false" title="Show the complete page">Page</button>
+          <button id="fit-width" class="control-button" type="button" aria-pressed="false" title="Fill the available width">Width</button>
         </div>
       </div>
+      <label class="language-picker" for="reader-language"><span class="visually-hidden">Language</span><select id="reader-language" aria-label="Language"><option value="en">English</option><option value="hu">Magyar</option></select></label>
       <button id="fullscreen" class="header-button" type="button">Full screen</button>
     </div>
   </header>
-  <main id="viewer" class="viewer" tabindex="0">
-    <button id="previous" class="nav-button previous" type="button" aria-label="Previous page">‹</button>
-    <figure id="page-frame" class="page-frame">
+
+  <main id="viewer" class="viewer" tabindex="-1" aria-label="Comic page reader" aria-describedby="reader-instructions">
+    <p id="reader-instructions" class="visually-hidden">Use the previous and next buttons, the left and right arrow keys, or swipe horizontally when the page is fully visible.</p>
+    <button id="previous" class="nav-button previous" type="button" aria-label="Previous page" aria-keyshortcuts="ArrowLeft PageUp" title="Previous page"><span aria-hidden="true">&lsaquo;</span></button>
+    <figure id="page-frame" class="page-frame" aria-busy="true">
       <div id="page-stage" class="page-stage">
-        <div id="page-surface" class="page-surface"><img id="comic-page" alt=""></div>
+        <div id="page-surface" class="page-surface"><img id="comic-page" alt="" decoding="async" fetchpriority="high" draggable="false"></div>
       </div>
-      <div id="loading" class="loading">Loading page…</div>
+      <div id="loading" class="loading" role="status">Loading page&hellip;</div>
     </figure>
-    <button id="next" class="nav-button next" type="button" aria-label="Next page">›</button>
+    <button id="next" class="nav-button next" type="button" aria-label="Next page" aria-keyshortcuts="ArrowRight PageDown" title="Next page"><span aria-hidden="true">&rsaquo;</span></button>
   </main>
-  <footer><span>← / → pages · + / − zoom · 0 fit page</span><div id="page-dots" class="page-dots" aria-label="Page navigation"></div></footer>
-  <script src="viewer.js?v=3" defer></script>
+
+  <footer class="reader-footer">
+    <span class="keyboard-hint">&larr; / &rarr; pages &middot; + / &minus; zoom &middot; 0 reset</span>
+    <div id="page-dots" class="page-dots" aria-label="Page navigation"></div>
+  </footer>
+  <script src="viewer.js?v=5" defer></script>
 </body>
 </html>
