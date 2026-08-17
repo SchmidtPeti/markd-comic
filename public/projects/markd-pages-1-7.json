@@ -3,6 +3,7 @@
   "project": {
     "id": "markd",
     "title": "Markd — The Dead Mark",
+    "titleTranslations": { "hu": "Markd — A Holt Jel" },
     "author": "",
     "readingDirection": "ltr",
     "defaultPageSize": {
@@ -11,17 +12,17 @@
     }
   },
   "letteringPalettes": [
-    { "id": "neutral", "name": "Neutral", "fillColor": "#11161a", "fillOpacity": 0.62, "textColor": "#f8f6f0", "accentColor": "#d2a34b" },
-    { "id": "lucen", "name": "Lucen", "fillColor": "#181318", "fillOpacity": 0.64, "textColor": "#f4ece3", "accentColor": "#944953" },
-    { "id": "seris", "name": "Seris", "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "accentColor": "#b86d3f" },
-    { "id": "narrator", "name": "Narrator", "fillColor": "#171815", "fillOpacity": 0.58, "textColor": "#f4ead8", "accentColor": "#d2a34b" },
+    { "id": "neutral", "name": "Neutral", "fillColor": "#f3ead8", "fillOpacity": 1, "textColor": "#171713", "accentColor": "#171713" },
+    { "id": "lucen", "name": "Lucen", "fillColor": "#f2ddc5", "fillOpacity": 1, "textColor": "#21171a", "accentColor": "#7d3440" },
+    { "id": "seris", "name": "Seris", "fillColor": "#dce9e7", "fillOpacity": 1, "textColor": "#132126", "accentColor": "#315d68" },
+    { "id": "narrator", "name": "Narrator", "fillColor": "#e7ca91", "fillOpacity": 0.84, "textColor": "#21180e", "accentColor": "#755022" },
     { "id": "soldier", "name": "Soldier", "fillColor": "#111713", "fillOpacity": 0.62, "textColor": "#edf0e8", "accentColor": "#71836b" }
   ],
   "assets": [
-    { "id": "chapter-1-cover-image", "name": "Chapter One — The Dead Marked cover", "mimeType": "image/png", "width": 1024, "height": 1536, "source": "/projects/markd-cover-images/chapter-1-cover.png" },
+    { "id": "chapter-1-cover-image", "name": "Chapter 01 — The Scar and the Bar v1", "mimeType": "image/png", "width": 1024, "height": 1536, "source": "/projects/markd-cover-images/chapter01_cover_the_scar_and_the_bar_v1.png" },
     { "id": "page-1-image-1", "name": "Page 1 — Convoy", "mimeType": "image/png", "width": 1774, "height": 887, "source": "/projects/markd-page-1-images/panel-1.png" },
     { "id": "page-1-image-2", "name": "Page 1 — Lucen", "mimeType": "image/png", "width": 1254, "height": 1254, "source": "/projects/markd-page-1-images/panel-2.png" },
-    { "id": "page-1-image-3", "name": "Page 1 — Seris", "mimeType": "image/png", "width": 1254, "height": 1254, "source": "/projects/markd-page-1-images/panel-3.png" },
+    { "id": "page-1-image-3", "name": "Page 1 — Seris teasing Lucen v2", "mimeType": "image/png", "width": 1254, "height": 1254, "source": "/projects/markd-page-1-images/page01_panel03_seris_teasing_lucen_v2.png" },
     { "id": "page-1-image-4", "name": "Page 1 — Lucen reaction", "mimeType": "image/png", "width": 2172, "height": 724, "source": "/projects/markd-page-1-images/panel-4.png" },
     { "id": "page-2-image-1", "name": "Page 2 — Soldier laughs", "mimeType": "image/png", "width": 1942, "height": 809, "source": "/projects/markd-page-2-images/panel-1.png" },
     { "id": "page-2-image-2", "name": "Page 2 — Seris observes", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-2-images/panel-2.png" },
@@ -34,12 +35,12 @@
     { "id": "page-3-image-3", "name": "Page 3 — Lucen's burned mark", "mimeType": "image/png", "width": 1254, "height": 1254, "source": "/projects/markd-page-3-images/panel-3.png" },
     { "id": "page-3-image-4", "name": "Page 3 — Lucen: Burned out", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-3-images/panel-4.png" },
     { "id": "page-3-image-5", "name": "Page 3 — Seris reveals the drawing", "mimeType": "image/png", "width": 1448, "height": 1086, "source": "/projects/markd-page-3-images/panel-5.png" },
-    { "id": "page-4-image-1", "name": "Page 4 — Dead deer roadblock", "mimeType": "image/png", "width": 2022, "height": 778, "source": "/projects/markd-page-4-images/panel-1.png" },
-    { "id": "page-4-image-2", "name": "Page 4 — Captain halts the convoy", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-4-images/panel-2.png" },
-    { "id": "page-4-image-3", "name": "Page 4 — Lucen notices the synchronization", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-4-images/panel-3.png" },
-    { "id": "page-4-image-4", "name": "Page 4 — Marked hunter revealed", "mimeType": "image/png", "width": 1774, "height": 887, "source": "/projects/markd-page-4-images/panel-4.png" },
-    { "id": "page-4-image-5", "name": "Page 4 — Marked hunter launches", "mimeType": "image/png", "width": 2022, "height": 778, "source": "/projects/markd-page-4-images/panel-5.png" },
-    { "id": "page-5-image-1", "name": "Page 5 — Hunter crashes into the soldiers", "mimeType": "image/png", "width": 1817, "height": 866, "source": "/projects/markd-page-5-images/panel-1.png" },
+    { "id": "page-4-image-1", "name": "Page 4 — Convoy halts at the mangled deer v2", "mimeType": "image/png", "width": 2172, "height": 724, "source": "/projects/markd-page-4-images/page04_panel01_convoy_halts_at_mangled_deer_v2.png" },
+    { "id": "page-4-image-2", "name": "Page 4 — Hunter drag evidence v1", "mimeType": "image/png", "width": 1774, "height": 887, "source": "/projects/markd-page-4-images/page04_panel02_hunter_drag_evidence_v1.png" },
+    { "id": "page-4-image-3", "name": "Page 4 — Soldier hears the branch crack v1", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-4-images/page04_panel03_soldier_hears_branch_crack_v1.png" },
+    { "id": "page-4-image-4", "name": "Page 4 — Soldier discovers the Hunter v1", "mimeType": "image/png", "width": 1942, "height": 809, "source": "/projects/markd-page-4-images/page04_panel04_soldier_discovers_hunter_v1.png" },
+    { "id": "page-4-image-5", "name": "Page 4 — Hunter overruns the rear guard v5", "mimeType": "image/png", "width": 2022, "height": 778, "source": "/projects/markd-page-4-images/page04_panel05_hunter_overruns_rear_guard_v5.png" },
+    { "id": "page-5-image-1", "name": "Page 5 — Hunter breakthrough before formation v4", "mimeType": "image/png", "width": 1942, "height": 809, "source": "/projects/markd-page-5-images/page05_panel01_hunter_breakthrough_before_formation_v4.png" },
     { "id": "page-5-image-2", "name": "Page 5 — Captain orders formation", "mimeType": "image/png", "width": 1122, "height": 1402, "source": "/projects/markd-page-5-images/panel-2.png" },
     { "id": "page-5-image-3", "name": "Page 5 — Full formation", "mimeType": "image/png", "width": 1942, "height": 809, "source": "/projects/markd-page-5-images/panel-3.png" },
     { "id": "page-5-image-4", "name": "Page 5 — Lucen hesitates", "mimeType": "image/png", "width": 1536, "height": 1024, "source": "/projects/markd-page-5-images/panel-4.png" },
@@ -63,6 +64,7 @@
         {
           "id": "chapter-1-cover",
           "title": "Cover",
+          "titleTranslations": { "hu": "Borító" },
           "kind": "cover",
           "layoutId": "layout-cover",
           "themeId": "midnight",
@@ -80,6 +82,7 @@
         {
           "id": "page-1",
           "title": "The Escort",
+          "titleTranslations": { "hu": "A kíséret" },
           "layoutId": "layout-4-split-focus",
           "themeId": "charcoal",
           "panels": [
@@ -103,6 +106,7 @@
                   "tone": "warm",
                   "paletteId": "narrator",
                   "text": "Northern Road.\nThree days from the capital.",
+                  "translations": { "hu": "Északi út.\nHárom napnyira a fővárostól." },
                   "position": { "x": 0.045, "y": 0.045, "width": 0.46, "height": 0.17 },
                   "style": {
                     "fillColor": "#171815",
@@ -152,22 +156,55 @@
               },
               "textElements": [
                 {
+                  "id": "page-1-seris-speech-coat",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "seris",
+                  "bubbleGroupId": "page-1-panel-3-seris-linked",
+                  "speaker": "Seris",
+                  "text": "That coat belonged\nto a richer man.",
+                  "translations": { "hu": "Ez a kabát egy\ngazdagabb emberé volt." },
+                  "position": { "x": 0.035, "y": 0.035, "width": 0.48, "height": 0.2 },
+                  "style": {
+                    "fillColor": "#dce9e7",
+                    "fillOpacity": 1,
+                    "textColor": "#132126",
+                    "borderColor": "#315d68",
+                    "borderWidth": 0,
+                    "fontSize": 0.052,
+                    "fontSizeMode": "page-consistent",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "opacity": 1,
+                    "lineHeight": 1.16,
+                    "letterSpacing": 0.004,
+                    "paddingX": 0.62,
+                    "paddingY": 0.44
+                  },
+                  "leader": { "enabled": false, "targetX": 0.58, "targetY": 0.265, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                },
+                {
                   "id": "seris-speech-1",
                   "type": "speech",
                   "presentationPreset": "editorial-speech",
                   "tone": "dark",
                   "paletteId": "seris",
+                  "bubbleGroupId": "page-1-panel-3-seris-linked",
                   "speaker": "Seris",
-                  "text": "Your horse\ndislikes you.",
-                  "position": { "x": 0.045, "y": 0.055, "width": 0.44, "height": 0.24 },
+                  "text": "What happened\nto him?",
+                  "translations": { "hu": "Mi történt\nvele?" },
+                  "position": { "x": 0.085, "y": 0.255, "width": 0.42, "height": 0.2 },
                   "style": {
-                    "fillColor": "#11161a",
-                    "fillOpacity": 0.64,
-                    "textColor": "#f2d7a1",
-                    "borderColor": "#b86d3f",
+                    "fillColor": "#dce9e7",
+                    "fillOpacity": 1,
+                    "textColor": "#132126",
+                    "borderColor": "#315d68",
                     "borderWidth": 0,
                     "fontSize": 0.052,
-                    "fontWeight": 500,
+                    "fontSizeMode": "page-consistent",
+                    "fontWeight": 700,
                     "textAlign": "left",
                     "opacity": 1,
                     "lineHeight": 1.16,
@@ -200,15 +237,16 @@
                   "tone": "dark",
                   "paletteId": "lucen",
                   "speaker": "Lucen",
-                  "text": "It has good judgment.",
-                  "position": { "x": 0.055, "y": 0.12, "width": 0.34, "height": 0.26 },
+                  "text": "He took this\nassignment.",
+                  "translations": { "hu": "Elvállalta ezt\na megbízást." },
+                  "position": { "x": 0.055, "y": 0.1, "width": 0.38, "height": 0.28 },
                   "style": {
                     "fillColor": "#11161a",
                     "fillOpacity": 0.64,
                     "textColor": "#f4ece3",
                     "borderColor": "#944953",
                     "borderWidth": 0,
-                    "fontSize": 0.08,
+                    "fontSize": 0.058,
                     "fontWeight": 520,
                     "textAlign": "left",
                     "opacity": 1,
@@ -227,6 +265,7 @@
         {
           "id": "page-2",
           "title": "First Impressions",
+          "titleTranslations": { "hu": "Első benyomások" },
           "layoutId": "layout-6-tiered-dialogue",
           "themeId": "charcoal",
           "panels": [
@@ -234,15 +273,44 @@
               "id": "page-2-panel-1",
               "order": 1,
               "shotType": "wide",
-              "description": "A marked soldier beside the prison cart laughs with another soldier while Seris watches through the bars; his jaw Mark echoes the captain’s pattern.",
+              "description": "Two marked soldiers beside the prison cart trade a cheap joke about Seris having been raised in the palace kennels, then laugh while she watches through the bars.",
               "image": { "assetId": "page-2-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
-              "textElements": []
+              "textElements": [
+                {
+                  "id": "page-2-soldier-1-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "light",
+                  "paletteId": "soldier",
+                  "speaker": "Soldier 1",
+                  "text": "They say she grew up\nin the palace.",
+                  "translations": { "hu": "Azt mondják, a palotában\nnőtt fel." },
+                  "position": { "x": 0.18, "y": 0.035, "width": 0.27, "height": 0.18 },
+                  "style": { "fillColor": "#edf0e8", "fillOpacity": 0.94, "textColor": "#1b211c", "borderColor": "#71836b", "borderWidth": 0.0025, "fontSize": 0.035, "fontWeight": 520, "textAlign": "left", "opacity": 1, "lineHeight": 1.14, "letterSpacing": 0.002, "paddingX": 0.58, "paddingY": 0.38 },
+                  "leader": { "enabled": true, "targetX": 0.47, "targetY": 0.27, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                },
+                {
+                  "id": "page-2-soldier-2-speech-1",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "light",
+                  "paletteId": "soldier",
+                  "speaker": "Soldier 2",
+                  "text": "In the kennels,\nmaybe.",
+                  "translations": { "hu": "Talán a palota\nkutyakenneljében." },
+                  "position": { "x": 0.68, "y": 0.035, "width": 0.25, "height": 0.18 },
+                  "style": { "fillColor": "#edf0e8", "fillOpacity": 0.94, "textColor": "#1b211c", "borderColor": "#71836b", "borderWidth": 0.0025, "fontSize": 0.035, "fontWeight": 520, "textAlign": "left", "opacity": 1, "lineHeight": 1.14, "letterSpacing": 0.002, "paddingX": 0.58, "paddingY": 0.38 },
+                  "leader": { "enabled": true, "targetX": 0.8, "targetY": 0.25, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
             },
             {
               "id": "page-2-panel-2",
               "order": 2,
               "shotType": "medium",
-              "description": "Seris studies the soldier outside the cart and recognizes that he has begun copying the captain’s posture.",
+              "description": "Seris answers the insult without losing control, then studies the marked soldier outside the cart.",
               "image": { "assetId": "page-2-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
               "textElements": [
                 {
@@ -252,8 +320,9 @@
                   "tone": "dark",
                   "paletteId": "seris",
                   "speaker": "Seris",
-                  "text": "That one has started\nstanding like him.",
-                  "position": { "x": 0.035, "y": 0.035, "width": 0.52, "height": 0.18 },
+                  "text": "At least I learned\nto stand on my own.",
+                  "translations": { "hu": "Én legalább megtanultam\na saját lábamon állni." },
+                  "position": { "x": 0.035, "y": 0.035, "width": 0.52, "height": 0.22 },
                   "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.045, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.004, "paddingX": 0.62, "paddingY": 0.44 },
                   "leader": { "enabled": true, "targetX": 0.34, "targetY": 0.255, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
                   "autoSize": false
@@ -274,7 +343,8 @@
                   "tone": "dark",
                   "paletteId": "lucen",
                   "speaker": "Lucen",
-                  "text": "Like whom?",
+                  "text": "And he hasn't?",
+                  "translations": { "hu": "És ő nem?" },
                   "position": { "x": 0.04, "y": 0.045, "width": 0.36, "height": 0.14 },
                   "style": { "fillColor": "#181318", "fillOpacity": 0.64, "textColor": "#f4ece3", "borderColor": "#944953", "borderWidth": 0, "fontSize": 0.048, "fontWeight": 520, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.62, "paddingY": 0.42 },
                   "leader": { "enabled": true, "targetX": 0.64, "targetY": 0.245, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
@@ -286,7 +356,7 @@
               "id": "page-2-panel-4",
               "order": 4,
               "shotType": "medium",
-              "description": "Seris indicates the captain riding ahead, identifying the source of the soldier’s borrowed mannerisms.",
+              "description": "Seris explains that the soldier’s own Mark is supplying the confidence and posture he presents as his own.",
               "image": { "assetId": "page-2-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
               "textElements": [
                 {
@@ -296,10 +366,11 @@
                   "tone": "dark",
                   "paletteId": "seris",
                   "speaker": "Seris",
-                  "text": "The man\nwhose personality\nhe is\nborrowing.",
-                  "position": { "x": 0.035, "y": 0.04, "width": 0.46, "height": 0.36 },
+                  "text": "Not since his Mark\nstarted standing\nfor him.",
+                  "translations": { "hu": "Amióta a Jele\náll helyette, nem." },
+                  "position": { "x": 0.035, "y": 0.57, "width": 0.46, "height": 0.38 },
                   "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.043, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.12, "letterSpacing": 0.003, "paddingX": 0.58, "paddingY": 0.38 },
-                  "leader": { "enabled": true, "targetX": 0.8, "targetY": 0.235, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "leader": { "enabled": true, "targetX": 0.8, "targetY": 0.31, "attach": "auto", "endRatio": 0.48, "lineWidth": 0.0022 },
                   "autoSize": false
                 }
               ]
@@ -316,17 +387,18 @@
               "id": "page-2-panel-6",
               "order": 6,
               "shotType": "medium close-up",
-              "description": "The marked soldier turns toward the cart and orders the others to silence Seris.",
+              "description": "The Captain turns toward the cart and orders the soldiers to silence Seris.",
               "image": { "assetId": "page-2-image-6", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
               "textElements": [
                 {
-                  "id": "page-2-soldier-speech-1",
+                  "id": "page-2-captain-speech-1",
                   "type": "speech",
                   "presentationPreset": "editorial-speech",
                   "tone": "dark",
                   "paletteId": "soldier",
-                  "speaker": "Soldier",
+                  "speaker": "Captain",
                   "text": "Silence her.",
+                  "translations": { "hu": "Hallgattassátok el." },
                   "position": { "x": 0.035, "y": 0.035, "width": 0.38, "height": 0.15 },
                   "style": { "fillColor": "#111713", "fillOpacity": 0.62, "textColor": "#edf0e8", "borderColor": "#71836b", "borderWidth": 0, "fontSize": 0.047, "fontWeight": 540, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.6, "paddingY": 0.4 },
                   "leader": { "enabled": true, "targetX": 0.43, "targetY": 0.185, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
@@ -339,6 +411,7 @@
         {
           "id": "page-3",
           "title": "The Drawing",
+          "titleTranslations": { "hu": "A rajz" },
           "layoutId": "layout-5-claustrophobic-dialogue",
           "themeId": "charcoal",
           "panels": [
@@ -348,7 +421,22 @@
               "shotType": "wide",
               "description": "Lucen rides directly beside the prison cart while Seris watches him through the bars, establishing their new proximity.",
               "image": { "assetId": "page-3-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
-              "textElements": []
+              "textElements": [
+                {
+                  "id": "page-3-lucen-speech-0",
+                  "type": "speech",
+                  "presentationPreset": "editorial-speech",
+                  "tone": "dark",
+                  "paletteId": "lucen",
+                  "speaker": "Lucen",
+                  "text": "Marks do not\nreplace personality.",
+                  "translations": { "hu": "A Jel nem pótolja\na személyiséget." },
+                  "position": { "x": 0.04, "y": 0.045, "width": 0.38, "height": 0.22 },
+                  "style": { "fillColor": "#181318", "fillOpacity": 0.64, "textColor": "#f4ece3", "borderColor": "#944953", "borderWidth": 0, "fontSize": 0.046, "fontWeight": 520, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.62, "paddingY": 0.42 },
+                  "leader": { "enabled": true, "targetX": 0.58, "targetY": 0.35, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
+                  "autoSize": false
+                }
+              ]
             },
             {
               "id": "page-3-panel-2",
@@ -365,6 +453,7 @@
                   "paletteId": "seris",
                   "speaker": "Seris",
                   "text": "No. They dilute it.",
+                  "translations": { "hu": "Nem. Felhígítják." },
                   "position": { "x": 0.51, "y": 0.045, "width": 0.44, "height": 0.15 },
                   "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.047, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.004, "paddingX": 0.62, "paddingY": 0.44 },
                   "leader": { "enabled": true, "targetX": 0.47, "targetY": 0.43, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
@@ -387,6 +476,7 @@
                   "paletteId": "seris",
                   "speaker": "Seris (off-panel)",
                   "text": "Yours was removed.",
+                  "translations": { "hu": "A tiédet\neltávolították." },
                   "position": { "x": 0.045, "y": 0.045, "width": 0.66, "height": 0.15 },
                   "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.055, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.004, "paddingX": 0.62, "paddingY": 0.44 },
                   "leader": { "enabled": false, "targetX": 0.5, "targetY": 0.5, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
@@ -409,6 +499,7 @@
                   "paletteId": "lucen",
                   "speaker": "Lucen",
                   "text": "Burned out.",
+                  "translations": { "hu": "Kiégett." },
                   "position": { "x": 0.53, "y": 0.055, "width": 0.42, "height": 0.14 },
                   "style": { "fillColor": "#181318", "fillOpacity": 0.64, "textColor": "#f4ece3", "borderColor": "#944953", "borderWidth": 0, "fontSize": 0.058, "fontWeight": 520, "textAlign": "left", "opacity": 1, "lineHeight": 1.16, "letterSpacing": 0.002, "paddingX": 0.62, "paddingY": 0.42 },
                   "leader": { "enabled": true, "targetX": 0.31, "targetY": 0.45, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
@@ -431,6 +522,7 @@
                   "paletteId": "seris",
                   "speaker": "Seris",
                   "text": "The drawing was\nburned out.",
+                  "translations": { "hu": "A rajz égett ki." },
                   "position": { "x": 0.04, "y": 0.055, "width": 0.46, "height": 0.23 },
                   "style": { "fillColor": "#0f1417", "fillOpacity": 0.64, "textColor": "#f2d7a1", "borderColor": "#b86d3f", "borderWidth": 0, "fontSize": 0.052, "fontWeight": 500, "textAlign": "left", "opacity": 1, "lineHeight": 1.14, "letterSpacing": 0.003, "paddingX": 0.62, "paddingY": 0.42 },
                   "leader": { "enabled": true, "targetX": 0.59, "targetY": 0.5, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
@@ -443,6 +535,7 @@
         {
           "id": "page-4",
           "title": "The Attack",
+          "titleTranslations": { "hu": "A támadás" },
           "layoutId": "layout-5-page-04-reveal",
           "themeId": "charcoal",
           "panels": [
@@ -450,39 +543,39 @@
               "id": "page-4-panel-1",
               "order": 1,
               "shotType": "wide",
-              "description": "The dead deer dominates the muddy road foreground; the convoy has stopped behind it, and the obstacle feels deliberately staged.",
-              "image": { "assetId": "page-4-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "description": "The violently damaged deer lies perpendicular across both wheel tracks. The mounted Captain raises one open hand and halts the screen-left-facing convoy, revealing that the road has been deliberately blocked.",
+              "image": { "assetId": "page-4-image-1", "scale": 1, "offsetX": 0.06, "offsetY": 0, "fitMode": "cover" },
               "textElements": []
             },
             {
               "id": "page-4-panel-2",
               "order": 2,
-              "shotType": "medium wide",
-              "description": "The captain raises one hand while several soldiers halt in precisely matching poses; their synchronization is the focus.",
+              "shotType": "ground-level evidence insert",
+              "description": "One enormous five-fingered hand impression dominates the mud beside deep drag furrows leading toward the upper-left, showing that something exceptionally strong dragged the deer from the uphill forest and placed it across the road.",
               "image": { "assetId": "page-4-image-2", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
               "textElements": []
             },
             {
               "id": "page-4-panel-3",
               "order": 3,
-              "shotType": "close-up",
-              "description": "Lucen's eyes shift toward the soldiers as his expression changes from irritation to suspicion.",
-              "image": { "assetId": "page-4-image-3", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "shotType": "medium portrait reaction",
+              "description": "The established marked foot soldier freezes and turns toward screen-left after hearing a heavy branch break uphill. His restrained alarm reveals that the attacker is still close; the open background area is reserved for an externally added KRAK sound effect.",
+              "image": { "assetId": "page-4-image-3", "scale": 1, "offsetX": 0, "offsetY": 0.25, "fitMode": "cover" },
               "textElements": []
             },
             {
               "id": "page-4-panel-4",
               "order": 4,
-              "shotType": "wide reveal",
-              "description": "Among the uphill trees, a huge human-shaped creature crouches in broken armour; its spread Mark and reshaped arm are clearly readable.",
-              "image": { "assetId": "page-4-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "shotType": "over-the-shoulder wide reveal",
+              "description": "Over the same soldier's shoulder at screen-right, the human-derived Hunter is revealed uphill at screen-left, crouching among the trees and fixing its attention on him. Its corrected standing scale is approximately 2.2–2.3 metres.",
+              "image": { "assetId": "page-4-image-4", "scale": 1, "offsetX": 0, "offsetY": -0.04, "fitMode": "cover" },
               "textElements": []
             },
             {
               "id": "page-4-panel-5",
               "order": 5,
               "shotType": "action wide",
-              "description": "The creature explodes from the treeline, traveling diagonally from upper-left toward the cart at lower-right as branches and mud break behind it, cut before impact.",
+              "description": "The Hunter surges left-to-right after overrunning the rear guard. One marked soldier lies wounded in the muddy foreground while the remaining escorts fall back ahead of the pursuing Hunter, carrying the attack directly into Page 5's opening breakthrough.",
               "image": { "assetId": "page-4-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
               "textElements": []
             }
@@ -491,6 +584,7 @@
         {
           "id": "page-5",
           "title": "The Marked Hunter",
+          "titleTranslations": { "hu": "A megjelölt vadász" },
           "layoutId": "layout-5-page-05-formation",
           "themeId": "charcoal",
           "panels": [
@@ -498,7 +592,7 @@
               "id": "page-5-panel-1",
               "order": 1,
               "shotType": "action wide",
-              "description": "The marked hunter crashes into exactly two soldiers and sends them aside; its transformed arm dominates the impact.",
+              "description": "Continuing the same left-to-right assault, the Hunter breaks through exactly two marked soldiers before they can form up. Its transformed arm dominates the impact while the Captain witnesses the breakthrough from the screen-right foreground.",
               "image": { "assetId": "page-5-image-1", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
               "textElements": []
             },
@@ -517,6 +611,7 @@
                   "paletteId": "soldier",
                   "speaker": "Captain",
                   "text": "Formation!",
+                  "translations": { "hu": "Alakzatba!" },
                   "position": { "x": 0.055, "y": 0.055, "width": 0.42, "height": 0.16 },
                   "leader": { "enabled": true, "targetX": 0.52, "targetY": 0.31, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
                   "autoSize": false
@@ -528,7 +623,7 @@
               "order": 3,
               "shotType": "wide action",
               "description": "The marked soldiers immediately lock into a coordinated defensive formation around the cart. Preserve the complete width of the formation with conservative cropping.",
-              "image": { "assetId": "page-5-image-3", "scale": 1.12, "offsetX": 0, "offsetY": 0, "fitMode": "contain" },
+              "image": { "assetId": "page-5-image-3", "scale": 1.22, "offsetX": 0, "offsetY": 0, "fitMode": "contain" },
               "textElements": []
             },
             {
@@ -552,6 +647,7 @@
         {
           "id": "page-6",
           "title": "Lucen Without Power",
+          "titleTranslations": { "hu": "Lucen erő nélkül" },
           "kind": "story",
           "layoutId": "layout-5-page-06-failed-attack",
           "themeId": "charcoal",
@@ -588,7 +684,7 @@
               "borderColor": "#cbd4df",
               "borderWidth": 0.002,
               "imageTreatment": "memory",
-              "image": { "assetId": "page-6-image-4", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "image": { "assetId": "page-6-image-4", "scale": 1, "offsetX": -0.18, "offsetY": 0, "fitMode": "cover" },
               "textElements": []
             },
             {
@@ -596,7 +692,7 @@
               "order": 5,
               "shotType": "wide consequence",
               "description": "The cold blue-gray present returns sharply as Lucen falls beneath Seris's cart window.",
-              "image": { "assetId": "page-6-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "cover" },
+              "image": { "assetId": "page-6-image-5", "scale": 1, "offsetX": -0.14, "offsetY": 0, "fitMode": "cover" },
               "textElements": []
             }
           ]
@@ -604,6 +700,7 @@
         {
           "id": "page-7",
           "title": "Seris's Offer",
+          "titleTranslations": { "hu": "Seris ajánlata" },
           "kind": "story",
           "layoutId": "layout-5-page-07-offer",
           "themeId": "charcoal",
@@ -639,6 +736,7 @@
                   "paletteId": "seris",
                   "speaker": "Seris",
                   "text": "Open the collar.",
+                  "translations": { "hu": "Oldd ki a bilincset." },
                   "position": { "x": 0.68, "y": 0.055, "width": 0.28, "height": 0.22 },
                   "leader": { "enabled": true, "targetX": 0.79, "targetY": 0.52, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
                   "autoSize": false
@@ -660,6 +758,7 @@
                   "paletteId": "lucen",
                   "speaker": "Lucen",
                   "text": "Absolutely not.",
+                  "translations": { "hu": "Szó sem lehet róla." },
                   "position": { "x": 0.035, "y": 0.08, "width": 0.3, "height": 0.58 },
                   "leader": { "enabled": true, "targetX": 0.4, "targetY": 0.46, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
                   "autoSize": false
@@ -671,7 +770,7 @@
               "order": 5,
               "shotType": "wide threat",
               "description": "The Hunter advances through the destroyed escort toward Lucen. Preserve the Hunter on the left and Lucen's cropped viewpoint on the right with conservative cropping.",
-              "image": { "assetId": "page-7-image-5", "scale": 1, "offsetX": 0, "offsetY": 0, "fitMode": "contain" },
+              "image": { "assetId": "page-7-image-5", "scale": 1, "offsetX": 0, "offsetY": 0.02, "fitMode": "cover" },
               "textElements": [
                 {
                   "id": "page-7-seris-speech-2",
@@ -681,6 +780,7 @@
                   "paletteId": "seris",
                   "speaker": "Seris (off-panel)",
                   "text": "Then die principled.",
+                  "translations": { "hu": "Akkor halj meg elvhűen." },
                   "position": { "x": 0.035, "y": 0.055, "width": 0.3, "height": 0.18 },
                   "leader": { "enabled": false, "targetX": 0.5, "targetY": 0.5, "attach": "auto", "endRatio": 0.55, "lineWidth": 0.0022 },
                   "autoSize": false

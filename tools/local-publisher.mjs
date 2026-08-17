@@ -84,22 +84,42 @@ async function waitForDeployment(url, publishedAt) {
   return false;
 }
 
+function translatedStrings(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value)
+    .filter(([code, translation]) => ["en", "hu"].includes(code) && typeof translation === "string" && translation.trim())
+    .map(([code, translation]) => [code, translation.slice(0, 160)]));
+}
+
 function validateManifest(value, fileNames) {
   if (!value || typeof value !== "object" || !Array.isArray(value.pages) || value.pages.length === 0) throw new Error("The comic manifest is empty.");
-  if (value.pages.length !== fileNames.length) throw new Error("The page list does not match the uploaded PNG files.");
+  const expectedUploads = new Set();
   const pages = value.pages.map((page, index) => {
-    const expectedFile = `pages/${fileNames[index]}`;
-    if (!page || typeof page !== "object" || page.file !== expectedFile) throw new Error(`Invalid page entry ${index + 1}.`);
+    if (!page || typeof page !== "object") throw new Error(`Invalid page entry ${index + 1}.`);
+    const baseName = `page-${String(index + 1).padStart(3, "0")}.png`;
+    const englishFile = `pages/${baseName}`;
+    const hungarianName = `page-${String(index + 1).padStart(3, "0")}-hu.png`;
+    const hungarianFile = page.files?.hu === `pages/${hungarianName}` ? `pages/${hungarianName}` : englishFile;
+    if (page.file !== englishFile || (page.files?.en && page.files.en !== englishFile)) throw new Error(`Invalid page entry ${index + 1}.`);
+    expectedUploads.add(baseName);
+    if (hungarianFile !== englishFile) expectedUploads.add(hungarianName);
     return {
       id: String(page.id || `page-${index + 1}`).slice(0, 120),
       title: String(page.title || `Page ${index + 1}`).slice(0, 160),
+      titleTranslations: translatedStrings(page.titleTranslations),
       kind: page.kind === "cover" ? "cover" : "story",
-      file: expectedFile,
+      file: englishFile,
+      files: { en: englishFile, hu: hungarianFile },
     };
   });
+  if (expectedUploads.size !== fileNames.length || fileNames.some((fileName) => !expectedUploads.has(fileName))) throw new Error("The page list does not match the uploaded PNG files.");
   return {
     title: String(value.title || "Markd").slice(0, 160),
+    titleTranslations: translatedStrings(value.titleTranslations),
     publishedAt: new Date().toISOString(),
+    readingDirection: value.readingDirection === "rtl" ? "rtl" : "ltr",
+    defaultLanguage: "en",
+    languages: [{ code: "en", label: "English" }, { code: "hu", label: "Magyar" }],
     pageSize: value.pageSize && Number.isFinite(value.pageSize.width) && Number.isFinite(value.pageSize.height)
       ? { width: value.pageSize.width, height: value.pageSize.height }
       : null,
@@ -114,23 +134,23 @@ async function publish(form) {
   }
 
   const files = form.getAll("pages");
-  if (files.length === 0 || files.length > 200) throw new Error("Publish between 1 and 200 pages.");
+  if (files.length === 0 || files.length > 400) throw new Error("Publish between 1 and 400 localized page images.");
   const fileNames = files.map((file, index) => {
     if (!(file instanceof File) || file.type !== "image/png") throw new Error(`Page ${index + 1} is not a PNG file.`);
     if (file.size > 50 * 1024 * 1024) throw new Error(`Page ${index + 1} is larger than 50 MB.`);
-    const expected = `page-${String(index + 1).padStart(3, "0")}.png`;
-    if (file.name !== expected) throw new Error(`Unexpected page filename: ${file.name}`);
-    return expected;
+    if (!/^page-\d{3}(?:-hu)?\.png$/.test(file.name)) throw new Error(`Unexpected page filename: ${file.name}`);
+    return file.name;
   });
+  if (new Set(fileNames).size !== fileNames.length) throw new Error("The publication contains duplicate page filenames.");
   const rawManifest = form.get("manifest");
   if (typeof rawManifest !== "string") throw new Error("The comic manifest is missing.");
   const manifest = validateManifest(JSON.parse(rawManifest), fileNames);
 
   await mkdir(pagesDir, { recursive: true });
   for (const existing of await readdir(pagesDir)) {
-    if (/^page-\d{3}\.png$/.test(existing) && !fileNames.includes(existing)) await unlink(path.join(pagesDir, existing));
+    if (/^page-\d{3}(?:-hu)?\.png$/.test(existing) && !fileNames.includes(existing)) await unlink(path.join(pagesDir, existing));
   }
-  await Promise.all(files.map(async (file, index) => writeFile(path.join(pagesDir, fileNames[index]), Buffer.from(await file.arrayBuffer()))));
+  await Promise.all(files.map(async (file) => writeFile(path.join(pagesDir, file.name), Buffer.from(await file.arrayBuffer()))));
   await writeFile(path.join(publishedDir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 
   if (skipPush) return { message: `Prepared ${files.length} pages locally.`, url: null };

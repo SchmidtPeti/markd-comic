@@ -1,9 +1,14 @@
 import type { LetteringPresentation, LetteringTone, NormalizedRect, TextElement } from "@/src/project/types";
 import type { ResolvedLetteringColors } from "@/src/project/letteringPalettes";
 
-export const LETTERING_FONT_FAMILY = '"Source Sans 3 Variable", "Source Sans 3", Arial, sans-serif';
+export const LETTERING_FONT_FAMILY = '"Comic Neue", "Trebuchet MS", "Arial Rounded MT Bold", sans-serif';
 export const LETTERING_LINE_HEIGHT = 1.28;
 export const LETTERING_SAFE_MARGIN = .035;
+export const CLASSIC_INK_FILL = "#f3ead8";
+export const CLASSIC_INK_STROKE = "#171713";
+export const CLASSIC_INK_TEXT = "#171713";
+export const CLASSIC_SPEECH_BALLOON_PATH = "M 0 50 C 0 15 23 0 50 0 C 77 0 100 15 100 50 C 100 85 77 100 50 100 C 23 100 0 85 0 50 Z";
+export const CLASSIC_THOUGHT_BALLOON_PATH = "M 8 54 C 0 46 4 29 16 27 C 12 15 27 6 38 14 C 45 0 62 2 68 15 C 80 5 96 14 93 29 C 100 33 100 50 93 56 C 100 68 90 82 78 78 C 73 96 56 100 47 87 C 36 100 19 94 18 79 C 5 82 0 67 8 54 Z";
 
 export type Point = { x: number; y: number };
 export type TextMeasure = (value: string) => number;
@@ -25,6 +30,8 @@ export type LeaderGeometry = {
   accentStart: Point;
   accentEnd: Point;
 };
+export type ThoughtMarker = { center: Point; radius: number };
+export type LinkedBubblePair = { from: TextElement; to: TextElement };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -38,9 +45,13 @@ export function toneForType(type: TextElement["type"]): LetteringTone {
   return type === "narration" || type === "caption" ? "warm" : "dark";
 }
 
+export function letteringFontWeight(element: TextElement): number {
+  return clamp(element.style.fontWeight, 400, 700);
+}
+
 export function fontString(element: TextElement, fontSize: number): string {
   const italic = element.presentationPreset === "minimal-thought" || element.type === "thought" ? "italic " : "";
-  return `${italic}${element.style.fontWeight} ${fontSize}px ${LETTERING_FONT_FAMILY}`;
+  return `${italic}${letteringFontWeight(element)} ${fontSize}px ${LETTERING_FONT_FAMILY}`;
 }
 
 function fallbackMeasure(value: string, fontSize: number): number {
@@ -156,47 +167,68 @@ export function leaderGeometry(element: TextElement): LeaderGeometry | null {
   if (!element.leader?.enabled) return null;
   const rect = element.position;
   const target = { x: element.leader.targetX, y: element.leader.targetY };
-  const candidates = [
-    { edge: "left" as const, point: { x: rect.x, y: clamp(target.y, rect.y + rect.height * .22, rect.y + rect.height * .78) }, distance: Math.abs(target.x - rect.x) },
-    { edge: "right" as const, point: { x: rect.x + rect.width, y: clamp(target.y, rect.y + rect.height * .22, rect.y + rect.height * .78) }, distance: Math.abs(target.x - (rect.x + rect.width)) },
-    { edge: "top" as const, point: { x: clamp(target.x, rect.x + rect.width * .22, rect.x + rect.width * .78), y: rect.y }, distance: Math.abs(target.y - rect.y) },
-    { edge: "bottom" as const, point: { x: clamp(target.x, rect.x + rect.width * .22, rect.x + rect.width * .78), y: rect.y + rect.height }, distance: Math.abs(target.y - (rect.y + rect.height)) },
-  ];
-  const outsideCandidates = candidates.filter(({ edge }) => edge === "left" ? target.x <= rect.x : edge === "right" ? target.x >= rect.x + rect.width : edge === "top" ? target.y <= rect.y : target.y >= rect.y + rect.height);
-  const selected = (outsideCandidates.length ? outsideCandidates : candidates).sort((a, b) => a.distance - b.distance)[0];
+  const center = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+  const radiusX = Math.max(.001, rect.width / 2);
+  const radiusY = Math.max(.001, rect.height / 2);
+  const rawDx = target.x - center.x;
+  const rawDy = target.y - center.y;
+  const dx = Math.abs(rawDx) + Math.abs(rawDy) < .0001 ? radiusX : rawDx;
+  const dy = Math.abs(rawDx) + Math.abs(rawDy) < .0001 ? 0 : rawDy;
+  const intersectionScale = 1 / Math.max(.001, Math.hypot(dx / radiusX, dy / radiusY));
+  const attach = { x: center.x + dx * intersectionScale, y: center.y + dy * intersectionScale };
+  const horizontalDominant = Math.abs(dx / radiusX) >= Math.abs(dy / radiusY);
+  const edge: LeaderGeometry["edge"] = horizontalDominant ? dx < 0 ? "left" : "right" : dy < 0 ? "top" : "bottom";
   const ratio = clamp(element.leader.endRatio, .2, .9);
-  const end = { x: selected.point.x + (target.x - selected.point.x) * ratio, y: selected.point.y + (target.y - selected.point.y) * ratio };
-  const accentHalf = selected.edge === "left" || selected.edge === "right" ? rect.height * .13 : rect.width * .08;
-  const accentStart = selected.edge === "left" || selected.edge === "right" ? { x: selected.point.x, y: selected.point.y - accentHalf } : { x: selected.point.x - accentHalf, y: selected.point.y };
-  const accentEnd = selected.edge === "left" || selected.edge === "right" ? { x: selected.point.x, y: selected.point.y + accentHalf } : { x: selected.point.x + accentHalf, y: selected.point.y };
-  return { attach: selected.point, end, target, edge: selected.edge, accentStart, accentEnd };
+  const end = { x: attach.x + (target.x - attach.x) * ratio, y: attach.y + (target.y - attach.y) * ratio };
+  const tailWidthScale = clamp((element.leader.lineWidth ?? .0022) / .0022, .55, 2.25);
+  const radialLength = Math.max(.001, Math.hypot(attach.x - center.x, attach.y - center.y));
+  const radial = { x: (attach.x - center.x) / radialLength, y: (attach.y - center.y) / radialLength };
+  const baseInset = Math.min(rect.width, rect.height) * .045;
+  const base = { x: attach.x - radial.x * baseInset, y: attach.y - radial.y * baseInset };
+  const ellipseX = (attach.x - center.x) / radiusX;
+  const ellipseY = (attach.y - center.y) / radiusY;
+  const tangentRaw = { x: -radiusX * ellipseY, y: radiusY * ellipseX };
+  const tangentLength = Math.max(.001, Math.hypot(tangentRaw.x, tangentRaw.y));
+  const tangent = { x: tangentRaw.x / tangentLength, y: tangentRaw.y / tangentLength };
+  const accentHalf = Math.min(rect.width, rect.height) * .16 * tailWidthScale;
+  const accentStart = { x: base.x - tangent.x * accentHalf, y: base.y - tangent.y * accentHalf };
+  const accentEnd = { x: base.x + tangent.x * accentHalf, y: base.y + tangent.y * accentHalf };
+  return { attach, end, target, edge, accentStart, accentEnd };
 }
 
-export function thoughtMarkerGeometry(element: TextElement, panelWidth: number, panelHeight: number): { center: Point; radius: number } | null {
+export function thoughtTrailGeometry(element: TextElement, panelWidth: number, panelHeight: number): ThoughtMarker[] {
   const geometry = leaderGeometry(element);
-  if (!geometry) return null;
-  const dx = (geometry.target.x - geometry.attach.x) * panelWidth;
-  const dy = (geometry.target.y - geometry.attach.y) * panelHeight;
-  const length = Math.max(.001, Math.hypot(dx, dy));
-  const offset = Math.min(panelWidth, panelHeight) * .025;
-  return {
-    center: {
-      x: geometry.attach.x + dx / length * offset / panelWidth,
-      y: geometry.attach.y + dy / length * offset / panelHeight,
-    },
-    radius: Math.max(2.5, Math.min(panelWidth, panelHeight) * .008),
-  };
+  if (!geometry) return [];
+  const unit = Math.min(panelWidth, panelHeight);
+  const dx = geometry.end.x - geometry.attach.x;
+  const dy = geometry.end.y - geometry.attach.y;
+  return [
+    { center: { x: geometry.attach.x + dx * .18, y: geometry.attach.y + dy * .18 }, radius: Math.max(3.5, unit * .015) },
+    { center: { x: geometry.attach.x + dx * .52, y: geometry.attach.y + dy * .52 }, radius: Math.max(2.5, unit * .0095) },
+    { center: { x: geometry.attach.x + dx * .84, y: geometry.attach.y + dy * .84 }, radius: Math.max(1.75, unit * .006) },
+  ];
+}
+
+export function linkedBubblePairs(elements: TextElement[]): LinkedBubblePair[] {
+  const groups = new Map<string, TextElement[]>();
+  for (const element of elements) {
+    if (!element.bubbleGroupId || element.hidden || (element.type !== "speech" && element.type !== "thought")) continue;
+    const group = groups.get(element.bubbleGroupId) ?? [];
+    group.push(element);
+    groups.set(element.bubbleGroupId, group);
+  }
+  return [...groups.values()].flatMap((group) => group.slice(1).map((element, index) => ({ from: group[index], to: element })));
 }
 
 export function rectsOverlap(a: NormalizedRect, b: NormalizedRect): boolean {
   return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
 }
 
-export function nudgeTextPosition(position: NormalizedRect, dx: number, dy: number): NormalizedRect {
+export function nudgeTextPosition(position: NormalizedRect, dx: number, dy: number, bounds?: { minX: number; minY: number; maxX: number; maxY: number }): NormalizedRect {
   return {
     ...position,
-    x: clamp(position.x + dx, 0, 1 - position.width),
-    y: clamp(position.y + dy, 0, 1 - position.height),
+    x: clamp(position.x + dx, bounds?.minX ?? 0, bounds?.maxX ?? 1 - position.width),
+    y: clamp(position.y + dy, bounds?.minY ?? 0, bounds?.maxY ?? 1 - position.height),
   };
 }
 
@@ -226,12 +258,12 @@ export function contrastRatio(foreground: string, background: string): number | 
 export function letteringWarnings(element: TextElement, siblings: TextElement[], colors?: ResolvedLetteringColors, layout?: LetteringLayout): string[] {
   const warnings: string[] = [];
   const rect = element.position;
-  if (rect.x < LETTERING_SAFE_MARGIN || rect.y < LETTERING_SAFE_MARGIN || rect.x + rect.width > 1 - LETTERING_SAFE_MARGIN || rect.y + rect.height > 1 - LETTERING_SAFE_MARGIN) warnings.push("Close to the panel edge");
-  if (siblings.some((sibling) => sibling.id !== element.id && !sibling.hidden && rectsOverlap(rect, sibling.position))) warnings.push("Overlaps another text object");
+  if (siblings.some((sibling) => sibling.id !== element.id && !sibling.hidden && !(element.bubbleGroupId && sibling.bubbleGroupId === element.bubbleGroupId) && rectsOverlap(rect, sibling.position))) warnings.push("Overlaps another text object");
   const words = element.text.trim().split(/\s+/).filter(Boolean).length;
   if (words > 25) warnings.push("More than 25 words");
   if (layout?.overflow) warnings.push("Text no longer fits its box");
-  const contrast = colors ? contrastRatio(colors.textColor, colors.fillColor) : null;
+  const preset = element.presentationPreset ?? presentationForType(element.type);
+  const contrast = colors ? contrastRatio(colors.textColor, colors.fillColor) : preset === "editorial-speech" || preset === "minimal-thought" ? contrastRatio(CLASSIC_INK_TEXT, CLASSIC_INK_FILL) : null;
   if (contrast !== null && contrast < 4.5) warnings.push("Text contrast is too low");
   if (element.leader?.enabled) {
     const center = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };

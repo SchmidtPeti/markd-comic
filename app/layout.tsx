@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import "@fontsource/comic-neue/400.css";
+import "@fontsource/comic-neue/400-italic.css";
+import "@fontsource/comic-neue/700.css";
+import "@fontsource/comic-neue/700-italic.css";
 import "@fontsource-variable/source-sans-3";
 import "./globals.css";
 

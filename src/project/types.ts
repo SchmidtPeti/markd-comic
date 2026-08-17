@@ -1,4 +1,5 @@
 export type NormalizedRect = { x: number; y: number; width: number; height: number };
+export type LocalizedStrings = Record<string, string>;
 export type PageThemeId = "paper" | "charcoal" | "midnight";
 export type ComicPageKind = "cover" | "story";
 export type TextElementType = "speech" | "thought" | "narration" | "caption" | "sfx";
@@ -19,6 +20,7 @@ export type TextElementStyle = {
   borderColor: string;
   borderWidth: number;
   fontSize: number;
+  fontSizeMode?: "page-consistent" | "custom";
   fontWeight: number;
   textAlign: "left" | "center" | "right";
   opacity: number;
@@ -39,12 +41,14 @@ export type TextElement = {
   id: string;
   type: TextElementType;
   text: string;
+  translations?: LocalizedStrings;
   speaker?: string;
   position: NormalizedRect;
   style: TextElementStyle;
   presentationPreset?: LetteringPresentation;
   tone?: LetteringTone;
   paletteId?: string;
+  bubbleGroupId?: string;
   leader?: TextLeader;
   /** Legacy card-relative endpoint. Kept only so older saved projects can migrate. */
   tail?: { enabled: boolean; targetX: number; targetY: number };
@@ -64,12 +68,12 @@ export type ComicPanel = {
   borderWidth?: number;
   imageTreatment?: "memory";
 };
-export type ComicPage = { id: string; title: string; kind?: ComicPageKind; layoutId: string; themeId?: PageThemeId; panels: ComicPanel[] };
+export type ComicPage = { id: string; title: string; titleTranslations?: LocalizedStrings; kind?: ComicPageKind; layoutId: string; themeId?: PageThemeId; panels: ComicPanel[] };
 export type ComicChapter = { id: string; title: string; pages: ComicPage[] };
 export type ComicAsset = { id: string; name: string; mimeType: string; width: number; height: number; source?: string };
 export type ComicProject = {
   schemaVersion: "1.0";
-  project: { id: string; title: string; author: string; readingDirection: "ltr" | "rtl"; pageSize: { width: number; height: number } };
+  project: { id: string; title: string; titleTranslations?: LocalizedStrings; author: string; readingDirection: "ltr" | "rtl"; pageSize: { width: number; height: number } };
   assets: ComicAsset[];
   letteringPalettes: LetteringPalette[];
   chapters: ComicChapter[];

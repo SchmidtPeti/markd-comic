@@ -31,13 +31,13 @@ export const layoutPresets: LayoutPreset[] = [
   },
   {
     id: "layout-5-page-04-reveal",
-    name: "Page 04 · obstacle / 60–40 / large reveal / action strip",
+    name: "Page 04 · 28/20/22/30 · evidence 60–40",
     slots: [
-      rect(.035, .035, .93, .18),
-      rect(.035, .233, .5472, .2),
-      rect(.6002, .233, .3648, .2),
-      rect(.035, .451, .93, .33),
-      rect(.035, .799, .93, .166),
+      rect(.04, .04, .92, .2408),
+      rect(.04, .3008, .54, .172),
+      rect(.6, .3008, .36, .172),
+      rect(.04, .4928, .92, .1892),
+      rect(.04, .702, .92, .258),
     ],
   },
   {
@@ -64,13 +64,13 @@ export const layoutPresets: LayoutPreset[] = [
   },
   {
     id: "layout-5-page-06-failed-attack",
-    name: "Page 06 · 30/30/40 · 50–50 / 42–58",
+    name: "Page 06 · 30/30/40 · 50–50 / 56–44",
     slots: [
       rect(.04, .04, .92, .264),
       rect(.04, .324, .45, .264),
       rect(.51, .324, .45, .264),
-      rect(.04, .608, .378, .352),
-      rect(.438, .608, .522, .352),
+      rect(.04, .608, .504, .352),
+      rect(.564, .608, .396, .352),
     ],
   },
   {

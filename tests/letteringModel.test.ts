@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { balancedLines, leaderGeometry, letteringLayout, letteringWarnings, thoughtMarkerGeometry } from "../src/editor/letteringModel";
+import { balancedLines, leaderGeometry, letteringFontWeight, letteringLayout, letteringWarnings, LETTERING_FONT_FAMILY, linkedBubblePairs, thoughtTrailGeometry } from "../src/editor/letteringModel";
 import { importStoryJson } from "../src/project/projectImport";
 
 function speechElement() {
@@ -14,6 +14,18 @@ function speechElement() {
 }
 
 describe("floating editorial lettering geometry", () => {
+  it("uses the embedded hand-lettered comic face", () => {
+    expect(LETTERING_FONT_FAMILY).toContain("Comic Neue");
+    expect(letteringFontWeight(speechElement())).toBe(700);
+  });
+
+  it("connects grouped bubbles in reading order", () => {
+    const first = { ...speechElement(), id: "first", bubbleGroupId: "exchange" };
+    const second = { ...speechElement(), id: "second", bubbleGroupId: "exchange" };
+    const third = { ...speechElement(), id: "third", bubbleGroupId: "exchange" };
+    expect(linkedBubblePairs([first, second, third]).map((pair) => [pair.from.id, pair.to.id])).toEqual([["first", "second"], ["second", "third"]]);
+  });
+
   it("balances short copy without leaving a one-word final line", () => {
     const measure = (value: string) => value.length * 10;
     const lines = balancedLines("Your horse really dislikes you", measure, 190, 3);
@@ -22,12 +34,30 @@ describe("floating editorial lettering geometry", () => {
     expect(lines.every((line) => measure(line) <= 190)).toBe(true);
   });
 
-  it("attaches to the nearest edge and stops 55 percent toward the speaker", () => {
+  it("attaches to the visible oval and stops 55 percent toward the speaker", () => {
+    const element = speechElement();
     const geometry = leaderGeometry(speechElement());
-    expect(geometry?.edge).toBe("bottom");
-    expect(geometry?.attach.y).toBeCloseTo(.3);
+    const center = { x: element.position.x + element.position.width / 2, y: element.position.y + element.position.height / 2 };
+    const radiusX = element.position.width / 2;
+    const radiusY = element.position.height / 2;
+    const ellipseDistance = ((geometry!.attach.x - center.x) / radiusX) ** 2 + ((geometry!.attach.y - center.y) / radiusY) ** 2;
+    expect(geometry?.edge).toBe("right");
+    expect(ellipseDistance).toBeCloseTo(1);
     expect(geometry?.end.x).toBeGreaterThan(geometry!.attach.x);
-    expect(geometry?.end.y).toBeCloseTo(.311);
+    expect(geometry?.end.x).toBeCloseTo(geometry!.attach.x + (geometry!.target.x - geometry!.attach.x) * .55);
+  });
+
+  it("keeps a low-right tail joined to the oval instead of the text-box corner", () => {
+    const element = {
+      ...speechElement(),
+      position: { x: .045, y: .055, width: .44, height: .24 },
+      leader: { ...speechElement().leader!, targetX: .58, targetY: .265 },
+    };
+    const geometry = leaderGeometry(element)!;
+    expect(geometry.attach.x).toBeLessThan(element.position.x + element.position.width - .02);
+    expect(geometry.attach.y).toBeLessThan(element.position.y + element.position.height - .04);
+    expect(geometry.end.x).toBeGreaterThan(geometry.attach.x);
+    expect(geometry.end.y).toBeGreaterThan(geometry.attach.y);
   });
 
   it("keeps the speaker target stable when the text object moves or resizes", () => {
@@ -44,19 +74,27 @@ describe("floating editorial lettering geometry", () => {
     expect(Math.hypot(longGeometry.end.x - longGeometry.attach.x, longGeometry.end.y - longGeometry.attach.y)).toBeGreaterThan(Math.hypot(shortGeometry.end.x - shortGeometry.attach.x, shortGeometry.end.y - shortGeometry.attach.y));
   });
 
-  it("uses one small thought marker in the direction of the thinker", () => {
-    const thought = { ...speechElement(), type: "thought" as const, presentationPreset: "minimal-thought" as const };
-    const marker = thoughtMarkerGeometry(thought, 800, 600);
-    expect(marker).not.toBeNull();
-    const geometry = leaderGeometry(thought)!;
-    expect(marker!.center.x).toBeGreaterThan(geometry.attach.x);
-    expect(marker!.center.y).toBeGreaterThan(geometry.attach.y);
-    expect(marker!.radius).toBeLessThan(7);
+  it("gives speech a broad wedge base instead of a hairline", () => {
+    const geometry = leaderGeometry(speechElement())!;
+    const baseWidth = Math.hypot(geometry.accentEnd.x - geometry.accentStart.x, geometry.accentEnd.y - geometry.accentStart.y);
+    expect(baseWidth).toBeGreaterThan(.06);
+    expect(geometry.end).not.toEqual(geometry.attach);
   });
 
-  it("warns without moving lettering near unsafe edges", () => {
+  it("uses three shrinking thought bubbles in the direction of the thinker", () => {
+    const thought = { ...speechElement(), type: "thought" as const, presentationPreset: "minimal-thought" as const };
+    const markers = thoughtTrailGeometry(thought, 800, 600);
+    expect(markers).toHaveLength(3);
+    const geometry = leaderGeometry(thought)!;
+    expect(markers.every((marker) => marker.center.x > geometry.attach.x && marker.center.y > geometry.attach.y)).toBe(true);
+    expect(markers[0].radius).toBeGreaterThan(markers[1].radius);
+    expect(markers[1].radius).toBeGreaterThan(markers[2].radius);
+    expect(markers[2].center.x).toBeGreaterThan(markers[0].center.x);
+  });
+
+  it("allows lettering near or beyond its source-panel edge", () => {
     const element = { ...speechElement(), position: { x: .01, y: .01, width: .42, height: .2 } };
-    expect(letteringWarnings(element, [element])).toContain("Close to the panel edge");
+    expect(letteringWarnings(element, [element])).not.toContain("Close to the panel edge");
     expect(element.position.x).toBe(.01);
   });
 

@@ -3,6 +3,18 @@ import type { ComicPanel, ComicProject, TextElement } from "../project/types";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+const PAGE_FONT_RATIO = .02;
+
+export function pageConsistentFontSize(_element: TextElement, panel: ComicPanel, pageWidth: number, pageHeight: number): number {
+  const panelUnit = Math.min(panel.frame.width * pageWidth, panel.frame.height * pageHeight);
+  return clamp(pageWidth * PAGE_FONT_RATIO / Math.max(1, panelUnit), .02, .15);
+}
+
+export function applyPageConsistentFontSize(element: TextElement, panel: ComicPanel, pageWidth: number, pageHeight: number, force = false): TextElement {
+  if (!force && element.style.fontSizeMode === "custom") return element;
+  return { ...element, style: { ...element.style, fontSize: pageConsistentFontSize(element, panel, pageWidth, pageHeight), fontSizeMode: "page-consistent" } };
+}
+
 export function autoFitTextElement(element: TextElement, panel: ComicPanel, pageWidth: number, pageHeight: number): TextElement {
   const panelWidth = panel.frame.width * pageWidth;
   const panelHeight = panel.frame.height * pageHeight;
@@ -13,8 +25,8 @@ export function autoFitTextElement(element: TextElement, panel: ComicPanel, page
     ...element,
     autoSize: true,
     position: {
-      x: clamp(element.position.x, 0, 1 - width),
-      y: clamp(element.position.y, 0, 1 - height),
+      x: clamp(element.position.x, -panel.frame.x / panel.frame.width, (1 - panel.frame.x) / panel.frame.width - width),
+      y: clamp(element.position.y, -panel.frame.y / panel.frame.height, (1 - panel.frame.y) / panel.frame.height - height),
       width,
       height,
     },
@@ -47,6 +59,27 @@ export function autoFitProjectText(project: ComicProject): ComicProject {
         panels: page.panels.map((panel) => ({
           ...panel,
           textElements: panel.textElements.map((element) => element.autoSize === false ? element : autoFitTextElement(element, panel, width, height)),
+        })),
+      })),
+    })),
+  };
+}
+
+export function normalizeProjectFontSizes(project: ComicProject, force = false): ComicProject {
+  const { width, height } = project.project.pageSize;
+  return {
+    ...project,
+    chapters: project.chapters.map((chapter) => ({
+      ...chapter,
+      pages: chapter.pages.map((page) => ({
+        ...page,
+        panels: page.panels.map((panel) => ({
+          ...panel,
+          textElements: panel.textElements.map((element) => {
+            if (element.style.fontSizeMode === "custom" && !force) return element;
+            const normalized = applyPageConsistentFontSize(element, panel, width, height, true);
+            return { ...normalized, style: { ...normalized.style, fontWeight: 700 } };
+          }),
         })),
       })),
     })),

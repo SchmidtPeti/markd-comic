@@ -7,7 +7,28 @@ import { importStoryJson } from "../src/project/projectImport";
 describe("linked character lettering palettes", () => {
   it("provides Lucen, Seris, Narrator, and Neutral palettes", () => {
     expect(defaultLetteringPalettes.map((palette) => palette.id)).toEqual(["neutral", "lucen", "seris", "narrator"]);
+    expect(defaultLetteringPalettes.find((palette) => palette.id === "seris")).toMatchObject({ fillColor: "#dce9e7", fillOpacity: 1, textColor: "#132126", accentColor: "#315d68" });
+    expect(defaultLetteringPalettes.find((palette) => palette.id === "lucen")).toMatchObject({ fillColor: "#f2ddc5", fillOpacity: 1, textColor: "#21171a", accentColor: "#7d3440" });
+    expect(defaultLetteringPalettes.find((palette) => palette.id === "narrator")).toMatchObject({ fillColor: "#e7ca91", fillOpacity: 1, textColor: "#21180e", accentColor: "#755022" });
     expect(contrastRatio(defaultLetteringPalettes[2].textColor, defaultLetteringPalettes[2].fillColor)).toBeGreaterThan(4.5);
+  });
+
+  it("upgrades untouched legacy character colors without replacing custom palettes", () => {
+    const palettes = mergeLetteringPalettes([
+      { id: "lucen", name: "Lucen", fillColor: "#181318", fillOpacity: .64, textColor: "#f4ece3", accentColor: "#944953" },
+      { id: "seris", name: "Seris", fillColor: "#0f1417", fillOpacity: .64, textColor: "#f2d7a1", accentColor: "#b86d3f" },
+    ]);
+    expect(palettes.find((palette) => palette.id === "lucen")?.fillColor).toBe("#f2ddc5");
+    expect(palettes.find((palette) => palette.id === "seris")?.accentColor).toBe("#315d68");
+  });
+
+  it("upgrades the translucent character defaults to solid paper", () => {
+    const palettes = mergeLetteringPalettes([
+      { id: "lucen", name: "Lucen", fillColor: "#f2ddc5", fillOpacity: .88, textColor: "#21171a", accentColor: "#7d3440" },
+      { id: "seris", name: "Seris", fillColor: "#dce9e7", fillOpacity: .86, textColor: "#132126", accentColor: "#315d68" },
+    ]);
+    expect(palettes.find((palette) => palette.id === "lucen")?.fillOpacity).toBe(1);
+    expect(palettes.find((palette) => palette.id === "seris")?.fillOpacity).toBe(1);
   });
 
   it("matches speakers without case sensitivity", () => {
@@ -35,8 +56,8 @@ describe("linked character lettering palettes", () => {
     expect(resolveLetteringColors(element, project.letteringPalettes)).toMatchObject({ fillColor: "#123456", textColor: "#fedcba" });
   });
 
-  it("flags linked palettes that fall below readable contrast", () => {
-    const project = importStoryJson({ schemaVersion: "1.0", letteringPalettes: [{ id: "muted", name: "Muted", fillColor: "#777777", fillOpacity: .8, textColor: "#888888", accentColor: "#999999" }], chapters: [{ pages: [{ panels: [{ textElements: [{ id: "low", type: "speech", paletteId: "muted", text: "Quiet" }] }] }] }] });
+  it("flags low-contrast palettes where linked colors remain active", () => {
+    const project = importStoryJson({ schemaVersion: "1.0", letteringPalettes: [{ id: "muted", name: "Muted", fillColor: "#777777", fillOpacity: .8, textColor: "#888888", accentColor: "#999999" }], chapters: [{ pages: [{ panels: [{ textElements: [{ id: "low", type: "narration", paletteId: "muted", text: "Quiet" }] }] }] }] });
     const panel = project.chapters[0].pages[0].panels[0];
     const element = panel.textElements[0];
     expect(letteringWarnings(element, panel.textElements, resolveLetteringColors(element, project.letteringPalettes))).toContain("Text contrast is too low");
@@ -94,6 +115,7 @@ describe("Page 1 lettering refit", () => {
   it("nudges precisely and clamps at panel edges", () => {
     expect(nudgeTextPosition({ x: .1, y: .2, width: .3, height: .2 }, .0025, -.0025)).toEqual({ x: .10250000000000001, y: .1975, width: .3, height: .2 });
     expect(nudgeTextPosition({ x: .69, y: 0, width: .3, height: .2 }, .05, -.05)).toMatchObject({ x: .7, y: 0 });
+    expect(nudgeTextPosition({ x: 0, y: 0, width: .3, height: .2 }, -.2, -.1, { minX: -.5, minY: -.4, maxX: 1.8, maxY: 2 })).toMatchObject({ x: -.2, y: -.1 });
   });
 
   it("merges imported palettes without losing built-in choices", () => {
